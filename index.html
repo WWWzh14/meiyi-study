@@ -43,7 +43,7 @@ function render(){
  let obj=t<2,ok=sel===u.k
  let html='<div class=row><span class=tag>'+T[t]+'题 '+u.n+'</span><small>第 '+(p+1)+' / '+L.length+' 题</small>'+(e?'':btn(s.fav[i]?'★':'☆','favorite()','flat star push'))+'</div><h2>'+esc(u.q)+'</h2>'
  if(obj){
- html+='<small>'+(!u.k?'原文未给答案，仅供阅读':t?'选择所有符合项，全部选对才得分':'请选择一个答案')+'</small>'
+ html+='<small>'+(!u.k?'原文未给答案，仅供阅读':t?'选择所有符合项，全部选对才得分':e?'请选择一个答案':'点选即判分，看完反馈后点「下一题」')+'</small>'
  html+=u.o.map((x,j)=>{let a='ABCDEF'[j],has=sel.includes(a);return btn('<span class=letter>'+a+'</span>'+esc(x)+(shown&&u.k.includes(a)?'<b class=push>✓</b>':''),"pick('"+a+"')",'option '+(t?'multi ':'')+(shown&&u.k.includes(a)?'good':has?shown?'bad':'on':''))}).join('')
  if(shown&&u.k)html+='<div class="info '+(ok?'good':'bad')+'"><b>'+(ok?'回答正确':sel?'回答错误':'未作答')+'</b>　你的选择 '+(sel||'—')+'　正确答案 '+u.k+'<br>'+[...u.k].map(a=>a+'．'+esc(u.o[a.charCodeAt(0)-65])).join('<br>')+'</div>'
  }else{
@@ -52,7 +52,7 @@ function render(){
  }
  if(!e&&(shown||!u.k))html+='<details><summary>核对文档原文</summary><div class=info>'+esc(u.raw)+'</div></details>'
  html+='<div class="row actions">'+btn('上一题','go(p-1)','',!p)+(shown&&!review?btn('重练','go(p)','flat'):'')+'<span class=push></span>'
- if(!shown&&!e&&u.k)html+=btn(obj?'提交答案':'查看参考答案','check()','primary',obj&&!sel)
+ if(!shown&&!e&&u.k&&t!==0)html+=btn(obj?'提交答案':'查看参考答案','check()','primary',obj&&!sel)
  html+=p<L.length-1?btn('下一题','go(p+1)',shown||e||!u.k?'primary':''):btn(e?'交卷':'本组小结',e?'submitTest()':'summary()')
  $('card').innerHTML=html+'</div>';stats()
 }
@@ -63,7 +63,7 @@ function stats(){
 }
 function pick(a){if(exam()&&Date.now()>=s.test.end)return finish();let u=D[L[p]];if(shown||!u?.k||!u.o[a.charCodeAt(0)-65])return
  sel=u.t?sel.includes(a)?sel.replace(a,''):[...sel+a].sort().join(''):a
- if(exam()){s.test.a[L[p]]=sel;save()}render()}
+ if(exam()){s.test.a[L[p]]=sel;save()}else if(u.t===0){check();document.querySelector('#card .actions').scrollIntoView({block:'nearest'});return}render()}
 function rate(ok){s.rec[L[p]]={ok};save();render()}
 function check(){let u=D[L[p]];if(!u||shown||exam()||!u.k||u.t<2&&!sel)return;shown=true;if(u.t<2)rate(sel===u.k);else render()}
 function favorite(){let i=L[p];s.fav[i]=!s.fav[i];save();render()}
@@ -83,7 +83,7 @@ function result(){resume();let x=s.test,w=L.filter(i=>x.a[i]!==D[i].k),g=L.lengt
 function tick(){let x=s.test;if(!x||x.done)return;let n=Math.ceil((x.end-Date.now())/1000);if(n<=0)return finish();if($('timer'))$('timer').textContent='剩余 '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function searchBank(){modal('搜索全部题库','<input id=query placeholder="关键词或原题号" oninput="findQ()" style="width:100%"><div id=list></div>');findQ();$('query').focus()}
 function findQ(){let q=$('query').value.trim();$('list').innerHTML=D.map((u,i)=>(/^\d+$/.test(q)?u.n==+q:(u.q+u.o.join('')).includes(q))?btn(T[u.t]+u.n+'　'+esc(u.q),"$('pop').close();s.pos["+u.t+"]="+(u.n-1)+";start(0,"+u.t+")"):'').join('')||'没有匹配题目'}
-function help(){modal('学习说明','先按题型练习，再用随机练习检验记忆。答错或自评还需复习的题会加入错题本，答对后移出，下次打开列表时刷新。<p>主观题先写提纲，展开参考答案后自评。进度按每道题最近一次结果统计。模拟考试为自设练习，离开网页仍计时。</p>按 A–F 选答案，回车提交或下一题，左右方向键切题。<p>请用同一浏览器打开同一网址或文件，进度不会跨设备同步。隐私模式、清理数据或移动文件可能使记录不可用。</p>')}
+function help(){modal('学习说明','先按题型练习，再用随机练习检验记忆。答错或自评还需复习的题会加入错题本，答对后移出，下次打开列表时刷新。<p>主观题先写提纲，展开参考答案后自评。进度按每道题最近一次结果统计。模拟考试为自设练习，离开网页仍计时。</p>按 A–F 选答案，单选练习即选即判，多选按回车提交，查看反馈后可按回车进入下一题，左右方向键切题。<p>请用同一浏览器打开同一网址或文件，进度不会跨设备同步。隐私模式、清理数据或移动文件可能使记录不可用。</p>')}
 document.onkeydown=e=>{if($('pop').open||e.target.matches('textarea,input,select')||e.ctrlKey||e.altKey||e.metaKey||!L.length)return
  if(/^[a-f]$/i.test(e.key))pick(e.key.toUpperCase())
  if(e.key==='ArrowLeft'&&p)go(p-1)
