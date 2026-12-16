@@ -63,7 +63,7 @@ function stats(){
 }
 function pick(a){if(exam()&&Date.now()>=s.test.end)return finish();let u=D[L[p]];if(shown||!u?.k||!u.o[a.charCodeAt(0)-65])return
  sel=u.t?sel.includes(a)?sel.replace(a,''):[...sel+a].sort().join(''):a
- if(exam()){s.test.a[L[p]]=sel;save()}else if(u.t===0){check();document.querySelector('#card .actions').scrollIntoView({block:'nearest'});return}render()}
+ if(exam()){s.test.a[L[p]]=sel;save()}else if(u.t===0){check();if(shown&&s.rec[L[p]]?.ok&&p<L.length-1){go(p+1);return}document.querySelector('#card .actions').scrollIntoView({block:'nearest'});return}render()}
 function rate(ok){s.rec[L[p]]={ok};save();render()}
 function check(){let u=D[L[p]];if(!u||shown||exam()||!u.k||u.t<2&&!sel)return;shown=true;if(u.t<2)rate(sel===u.k);else render()}
 function favorite(){let i=L[p];s.fav[i]=!s.fav[i];save();render()}
