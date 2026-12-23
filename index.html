@@ -39,7 +39,7 @@ function go(j){
 }
 function render(){
  if(exam()&&Date.now()>=s.test.end)return finish();let i=L[p],u=D[i],e=exam(),t=u?.t
- $('nav').innerHTML='<b class=logo><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#087e5f"/><path d="M6 28l10-17 6 10 5-8 8 15H6" fill="#c3f3d7"/><path d="M7 28l9-9 6 6 6-4 7 7" fill="white"/></svg>美意爱学习</b>'+M.map((x,j)=>btn(x,'start('+j+')',j===mode?'on':'')).join('')+'<small class=push>'+(offline?'无法保存进度':'●　进度保存在本机')+'</small>'
+ $('nav').innerHTML='<b class=logo><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#087e5f"/><path d="M6 28l10-17 6 10 5-8 8 15H6" fill="#c3f3d7"/><path d="M7 28l9-9 6 6 6-4 7 7" fill="white"/></svg>美意爱学习</b>'+(exam()?'':'<a href="recite.html" style="color:#09674d;text-decoration:none;font-weight:600;border:1px solid #a4d7bf;background:#ebf9ef;padding:9px 14px;border-radius:10px">专业课背诵 ↗</a>')+M.map((x,j)=>btn(x,'start('+j+')',j===mode?'on':'')).join('')+'<small class=push>'+(offline?'无法保存进度':'●　进度保存在本机')+'</small>'
  $('tools').innerHTML=(mode<2?T.map((x,j)=>btn(x+'题','start('+mode+','+j+')',j===s.type?'primary':'')).join(''):'<h3>'+M[mode]+(review?' · 回顾':'')+'</h3>')+(mode===1?btn('重新乱序','start(1)','flat'):'')+(e?'<b class=push id=timer></b>'+btn('交卷','submitTest()','primary'):mode===4?btn('查看成绩','result()','push'):btn('⌕　搜索题库','searchBank()','push'))
  if(e)tick();if(!u){$('card').innerHTML='<h2>'+(mode===2?'暂无待复习的错题':'还没有收藏题目')+'</h2>'+btn('去练习','start(0)','primary');$('side').innerHTML='';return}
  let obj=t<2,ok=sel===u.k
@@ -49,7 +49,7 @@ function render(){
  html+=u.o.map((x,j)=>{let a='ABCDEF'[j],has=sel.includes(a);return btn('<span class=letter>'+a+'</span>'+esc(x)+(shown&&u.k.includes(a)?'<b class=push>✓</b>':''),"pick('"+a+"')",'option '+(t?'multi ':'')+(shown&&u.k.includes(a)?'good':has?shown?'bad':'on':''))}).join('')
  if(shown&&u.k)html+='<div class="info '+(ok?'good':'bad')+'"><b>'+(ok?'回答正确':sel?'回答错误':'未作答')+'</b>　你的选择 '+(sel||'—')+'　正确答案 '+u.k+'<br>'+[...u.k].map(a=>a+'．'+esc(u.o[a.charCodeAt(0)-65])).join('<br>')+'</div>'
  }else{
- html+='<textarea placeholder="先默写要点，再对照参考答案…" oninput="s.draft['+i+']=this.value;save()">'+esc(s.draft[i]||'')+'</textarea>'
+ html+='<a href="recite.html#q'+(i-450)+'" style="color:#08795c;display:inline-block;padding:8px 0 14px">进入三轮背诵 ↗</a><textarea placeholder="先默写要点，再对照参考答案…" oninput="s.draft['+i+']=this.value;save()">'+esc(s.draft[i]||'')+'</textarea>'
  if(shown)html+='<div class=info>'+esc(u.k)+'</div><div class=row>'+btn('还需复习','rate(false)',wrong(i)?'bad':'')+btn('已掌握','rate(true)',s.rec[i]?.ok?'good':'')+'</div>'
  }
  if(!e&&(shown||!u.k))html+='<details><summary>核对文档原文</summary><div class=info>'+esc(u.raw)+(t===1&&[96,115].includes(u.n)?'<br><b>补充答案：'+u.k+'</b>':'')+'</div></details>'
