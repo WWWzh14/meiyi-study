@@ -4,6 +4,7 @@
 @media(max-width:850px){.cols{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap;align-items:center;gap:6px}aside button{width:auto;margin:0}aside h3{width:100%}.hero svg{width:210px;right:0}article{padding:18px}}
 @media(max-width:620px){.hero svg{display:none}.hero div{max-width:none}.hero{padding:18px}main{margin-top:12px}nav strong{font-size:17px;margin:0}nav{gap:4px}h1{font-size:24px}h2{font-size:19px}.row{gap:6px}.paper{padding:13px;font-size:18px}button{padding:8px 10px}article,dialog{padding:14px}.item{gap:8px}.num{width:30px}.steps{font-size:14px}nav button{font-size:14px}}
 .plan{margin-top:16px;border-radius:14px;background:#fff;padding:14px 20px;border:1px solid #dee7e2}.warm{background:#fff4dd;color:#945419;border-color:#ebd3a7}.plan strong{margin-right:8px}.diff{display:block;text-align:left;margin:8px 0;color:#96351e;overflow-wrap:anywhere}.paper textarea{font-size:18px}.paper .gap.reveal{max-width:100%;overflow-wrap:anywhere;text-align:left;line-height:1.95}.plan button:disabled{opacity:.7}#act{position:sticky;bottom:0;background:white;padding:10px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid #edf0ef}.field,#msg{scroll-margin-bottom:100px}
+mark{color:#075d46;background:#d9f2e6;border-radius:4px;font-weight:600}.read strong{color:#126653}.paper,.read{line-height:2.05}.field{max-width:98%}.paper .gap{white-space:pre-wrap}.read{margin:7px 0}.read small{color:#64766e}
 </style>
 <header><nav><strong><a href="./index.html">美意爱学习</a></strong><button class="on" onclick="home()">美意背的牢</button><a class="push" href="./index.html">返回刷题 ↗</a></nav></header><div id="alarm" role="alert"></div><main id="app"></main><dialog id="box"></dialog>
 <script>
@@ -15,26 +16,58 @@ try{Object.assign(db,JSON.parse(localStorage.getItem(key)))}catch{blocked=true}
 function save(){try{if(blocked)throw Error();localStorage.setItem(key,JSON.stringify(db));$('alarm').textContent=''}catch{$('alarm').textContent='浏览器无法保存，请在离开页面前导出备份。'}}
 const all=()=>seed.map(x=>({...x,c:0})).concat(db.custom), item=()=>all()[id],rec=i=>db.records[i]||{}, done=i=>!!rec(i).date
 function modal(title,html){$('box').innerHTML='<div class=row><h2>'+title+'</h2>'+B('关闭',"$(&quot;box&quot;).close()",'push quiet')+'</div>'+html;if(!$('box').open)$('box').showModal()}
+const plans=[{"arr":[["新时代的五层含义",163,[[13,9],[54,8],[69,9],[107,8],[130,11],[155,4]],[[12,38],[82,36],[145,17]]]],"m":[[0],[0]]},{"arr":[["领导力量与中国特色",54,[[11,7],[19,7],[35,4],[49,4]],[[10,16],[40,13]]],["五个方面及其意义",161,[[53,6],[71,8],[91,12],[115,8],[136,6]],[[29,16],[53,10],[71,12],[91,16],[115,12],[135,11]]]],"m":[[0],[1],[1]]},{"arr":[["总述 · 改革的性质与影响",75,[[14,11],[31,5],[44,5]],[[12,15],[50,24]]],["改革的难度与领域联动",71,[[12,7],[43,9],[64,6]],[[3,19],[38,14],[53,17]]],["已有基础上的制度创新",76,[[38,4],[50,11],[62,8]],[[26,16],[43,18],[62,13]]],["改革的范围与成就",44,[[12,11]],[[25,18]]]],"m":[[0],[1],[2],[3]]},{"arr":[["总述 · 战略选择的依据",70,[[13,9],[24,9],[54,10]],[[23,15],[39,30]]],["改革开放后的发展格局",96,[[14,6],[28,4],[35,5],[49,4],[66,5]],[[22,10],[33,7],[41,19]]],["金融危机后的转变",84,[[9,6],[27,5],[48,4],[77,4]],[[3,29],[45,24],[70,13]]],["外部环境变化与发展立足点",171,[[7,4],[22,9],[45,5],[58,5],[81,6],[160,4]],[[16,15],[32,24],[57,12],[108,24],[140,15],[156,14]]]],"m":[[0],[1],[1,2],[3],[3],[3]]},{"arr":[["如何改造旧的表现形式",129,[[13,5],[40,9],[85,4],[108,13],[125,3]],[[28,8],[37,12],[78,26],[105,16],[122,6]]],["如何丰富传统文化的内涵",120,[[13,5],[54,8],[66,7],[102,8],[111,8]],[[40,22],[63,10],[89,30]]]],"m":[[0],[0],[1],[1]]},{"arr":[["总述 · 民生与国家命运",88,[[6,6],[17,6],[34,4],[57,14]],[[6,17],[55,16],[72,15]]],["党的立场",71,[[12,9],[22,4],[44,4],[63,4]],[[3,23],[38,15],[54,16]]],["生产的目的",64,[[3,6],[17,4],[29,6]],[[22,16],[39,24]]],["现代化建设的目标",110,[[24,4],[36,4],[75,10],[93,7]],[[3,25],[45,20],[66,34]]]],"m":[[0],[1],[2],[3],[3]]},{"arr":[["总述 · 依靠人民与长期执政",81,[[2,17],[26,7],[37,7],[62,4]],[[0,19],[34,10],[45,14],[67,13]]],["国家性质与人民地位",150,[[20,4],[40,4],[48,6],[62,10],[119,5],[145,4]],[[3,24],[28,33],[62,10],[125,24]]],["党的性质与宗旨",158,[[3,13],[42,4],[58,9],[78,4],[88,6],[148,9]],[[17,15],[47,23],[71,11],[83,11],[106,24],[131,16]]],["人民的历史作用",112,[[6,6],[20,5],[31,13],[59,4]],[[3,9],[26,22],[49,14],[99,12]]]],"m":[[0],[1],[1],[2],[2],[3],[3]]},{"arr":[["总述 · 共同富裕的定位",64,[[14,4],[27,4],[51,5]],[[0,18],[19,12]]],["理由一 · 发展为了谁",70,[[5,6],[21,9],[45,4],[63,6]],[[3,13],[17,13],[51,18]]],["理由二 · 为什么关系执政基础",149,[[12,4],[22,6],[29,6],[60,7],[76,8],[90,4],[140,7]],[[17,18],[52,15],[68,16],[85,13],[123,24]]],["理由三 · 共同富裕与人的发展",140,[[23,4],[52,6],[63,9],[104,8],[113,8]],[[3,25],[59,24],[98,26],[125,14]]]],"m":[[0],[0],[1],[2],[2],[2],[3],[3]]},{"arr":[["人才培养 · 自主培养与阶段目标",243,[[24,4],[39,6],[104,6],[117,13],[146,6],[182,10],[220,16]],[[18,16],[37,10],[76,21],[98,12],[113,17],[143,13],[157,17],[182,14],[197,15],[220,22]]],["人才集聚 · 领导、制度与环境",283,[[34,4],[46,4],[103,10],[121,4],[190,8],[209,4],[220,9],[235,9],[250,9]],[[25,25],[77,19],[99,26],[160,23],[186,27],[214,20],[235,14],[250,14]]]],"m":[[0],[0],[0],[0],[1],[1],[1],[1],[1]]},{"arr":[["立法 · 法律体系与监督",237,[[22,6],[29,12],[141,4],[170,4],[187,4],[209,4],[221,6],[230,6]],[[20,21],[92,16],[109,36],[146,28],[175,16],[192,23],[216,11],[228,8]]],["行政 · 履职与执法",151,[[7,4],[21,6],[40,6],[69,8],[111,10],[144,6]],[[13,14],[47,19],[67,10],[96,10],[107,14],[142,8]]],["司法 · 责任与监督",100,[[5,4],[25,6],[52,5],[62,6],[86,4]],[[11,20],[46,11],[58,19],[91,8]]],["社会 · 法律服务与基层治理",152,[[7,4],[17,14],[32,10],[103,4],[144,7]],[[13,29],[76,18],[95,12],[135,16]]]],"m":[[0],[0],[0],[0],[1],[1],[2],[2],[3],[3]]},{"arr":[["结构调整与产业升级",125,[[23,16],[52,6],[60,8],[92,19]],[[19,25],[49,19],[90,25],[116,8]]],["资源利用与效率",114,[[9,6],[28,16],[62,8],[71,8],[109,4]],[[3,12],[23,24],[59,24],[84,15]]],["双碳工作的推进方式",80,[[9,6],[29,4],[60,10],[71,8]],[[3,12],[49,30]]],["绿色发展保障措施",123,[[10,4],[17,11],[65,9],[85,6],[94,8]],[[15,19],[35,27],[63,15],[92,10],[103,19]]],["全民行动与生活方式",126,[[8,4],[15,8],[49,14],[66,9],[114,11]],[[3,20],[45,18],[64,11],[85,24],[110,15]]]],"m":[[0],[0],[1],[1],[2],[3],[3],[4],[4]]},{"arr":[["时代背景与现实挑战",153,[[19,8],[54,9],[75,11],[111,14],[145,7]],[[13,35],[52,22],[75,20],[111,27]]],["内涵与五个建设方向",461,[[23,4],[38,9],[113,24],[162,4],[180,11],[234,12],[307,14],[357,4],[364,9],[409,12],[442,8]],[[11,24],[36,11],[68,19],[98,42],[153,13],[178,18],[211,6],[230,20],[251,14],[290,14],[305,22],[353,8],[362,16],[405,23],[440,10],[451,9]]],["意义与行动",143,[[14,7],[22,7],[30,7],[45,14],[124,4]],[[3,18],[22,7],[30,7],[38,26],[107,21],[129,13]]]],"m":[[0],[0],[1],[1],[1],[1],[1],[1],[1],[2],[2]]}]
+const bodyOf=u=>u.text.replace(/^答[：:]\s*/,'')
+const joinLines=s=>s.replace(/([，、,])\s*\n\s*/g,'$1')
 function splitText(t){
- let a=[]
- for(let par of t.replace(/\r/g,'').split(/\n+|(?=（\d+）|[①-⑩])/u)){
-  if(!par.trim())continue
-  let line=''
-  for(let x of par.match(/[^。！？；，、,.!?;]*[。！？；，、,.!?;]+|[^。！？；，、,.!?;]+$/g)||[par]){
-   if(line.length>=40&&line.length+x.length>94){a.push(line);line=''}
-   line+=x
-   while(line.length>125){let k=line.lastIndexOf(' ',90);if(k<40)k=88;a.push(line.slice(0,k));line=line.slice(k)}
-   if(line.length>=58&&/[。！？；!?;]$/.test(line)){a.push(line);line=''}
+ const src=joinLines(t.replace(/\r/g,'').trim())
+ const match=seed.find(u=>bodyOf(u).replace(/\s/g,'')===bodyOf({text:src}).replace(/\s/g,''))
+ if(match)return match.parts.slice()
+ let out=[]
+ for(let block of src.split(/\n[ \t]*\n+/)){
+  const marked=block.replace(/([。！？；：:])[\t ]*(?=(?:[（(]\d+[）)]|\d+[）)]|[一二三四五六七八九十]+、))/g,'$1\n')
+  let lines=marked.split('\n').map(x=>x.trim()).filter(Boolean)
+  let marker=/^(?:[（(]\d+[）)]|\d+[）)、．]|\d+\.(?!\d)|[一二三四五六七八九十]+、)/
+  if(!lines.some(x=>marker.test(x))&&lines.some(x=>/^[①-⑳]/.test(x)))marker=/^[①-⑳]/
+  let numbered=lines.some(x=>marker.test(x)),s=''
+  for(let line of lines){
+   let point=marker.test(line)
+   let boundary=point||(!numbered&&/[。！？.!?][”」》]?$/u.test(s)&&!/[：:]$/.test(line))
+   if(s&&boundary&&!(point&&/[：:]$/.test(s)&&!/[。！？]/.test(s)&&!marker.test(s))){out.push(s);s=''}
+   s+=(s?(/[，、,]$/.test(s)?'':'\n'):'')+line
   }
-  if(line)a.push(line)
+  if(s)out.push(s)
  }
- for(let i=a.length-1;i>=0;i--)if(a[i].length<17&&a.length>1){
-  if(i+1<a.length&&a[i+1].length<105){a[i]+='\n'+a[i+1];a.splice(i+1,1)}
-  else if(i&&a[i-1].length<105){a[i-1]+='\n'+a[i];a.splice(i,1)}
- }
- return a
+ return out
 }
-const chunks=u=>u.parts||splitText(u.text.replace(/^答[：:]\s*/,''))
+const chunks=u=>u.parts||splitText(bodyOf(u))
+function buildPlans(){
+ seed.forEach((u,i)=>{
+  const plan=plans[i],t=bodyOf(u)
+  let pos=0
+  u.parts=plan.arr.map(([,len])=>{let x=t.slice(pos,pos+len);pos+=len+1;return joinLines(x)})
+  if(u.parts.join('\n')!==joinLines(t))throw Error('题库内容已变更')
+  u.plan=plan.arr
+ })
+}
+function migrate(o){
+ if(o.logicVersion===2)return
+ for(let [i,x] of Object.entries(o.records)){
+  if(!x||typeof x!=='object')continue
+  if(x.draft&&x.draft.key!=='full'){x.previousDraft=x.draft;delete x.draft}
+  let links=plans[i]?.m
+  if(!links)continue
+  if(Number.isInteger(x.j))x.j=links[x.j]?.[0]??0
+  let weak={}
+  for(let [k,v] of Object.entries(x.weak||{}))for(let n of links[k]||[])weak[n]=(weak[n]||0)+v
+  x.weak=weak
+ }
+ o.logicVersion=2
+}
+function draftHistory(){modal('旧版默写草稿','<small>新版填空位置有变化，旧内容在这里保留供对照。</small>'+rec(id).previousDraft.answers.map((a,k)=>'<div class=read>'+ (k+1)+'．'+esc(a)+'</div>').join(''))}
+function outline(){let u=item()
+ modal('段落提纲',parts.map((a,k)=>'<div class=read><small>第 '+(k+1)+' 段</small>　'+esc(u.plan?.[k]?.[0]||a.split(/[。！？，\n]/)[0])+'</div>').join(''))
+}
 const due=i=>done(i)&&rec(i).date<=Date.now()
 const bar=n=>'<div class=bar><i style="width:'+n+'%"></i></div>'
 const art='<svg viewBox="0 0 320 185" aria-hidden="true"><circle cx="210" cy="80" r="75" fill="#f8d185"/><ellipse cx="170" cy="166" rx="121" ry="11" fill="#bad7bc"/><g transform="rotate(-6 150 130)"><rect x="52" y="117" width="210" height="40" rx="10" fill="#124e46"/><rect x="68" y="123" width="194" height="28" rx="6" fill="#fffae7"/><path d="M82 131H254M80 142H252" stroke="#ddcba7"/><path d="M199 128h23v43l-12-9-11 9" fill="#dc7647"/></g><g transform="rotate(7 150 90)"><rect x="75" y="68" width="195" height="43" rx="10" fill="#178264"/><rect x="75" y="74" width="175" height="31" rx="5" fill="#fffbed"/><path d="M85 84H240M85 94H240" stroke="#d4c49c"/></g><path d="M57 82Q48 43 15 46Q20 76 57 82M59 80Q89 59 74 26Q43 45 59 80" fill="#55a282"/><path d="M149 16v30m-15-15h30M279 55v20m-10-10h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'
@@ -96,7 +129,7 @@ function schedule(x){
 function home(c=db.course){
  $('box').close();db.course=c;save();filter='';term=''
  let list=all().map((u,i)=>u.c===c?i:-1).filter(i=>i>=0),n=list.filter(done).length,last=list.includes(db.last)&&!done(db.last)?db.last:list.find(i=>!done(i)&&rec(i).r!==undefined)??list.find(i=>!done(i))
- $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>从关键词到整段默背</h1><p>先读原文，再补关键词、背分句，最后只看题目回忆。</p>'+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 添加材料','add()')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
+ $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>从关键词到整段默背</h1><p>按论点读原文，先补关键词，再背完整分句，最后整段回忆。</p>'+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 添加材料','add()')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
  listing();scrollTo(0,0)
 }
 function listing(){
@@ -108,11 +141,16 @@ function listing(){
 }
 function newCourse(){modal('新建科目','<input id=course class=long placeholder="例如 运动生理学" maxlength=50>'+B('创建目录','createCourse()','pri'))}
 function createCourse(){let x=$('course').value.trim();if(!x||db.courses.includes(x))return alert('请填写一个新的科目名称');home(db.courses.push(x)-1)}
-function guide(){modal('如何练习','<p>一份材料可以是一道题或一个知识点。先读原文，想清楚要点，再开始三轮练习。每轮逐段完成，最后可整题自测。</p><p>口背时先说出答案，点开遮挡逐一核对，再自己判断是否通过。打字时按原文核对，忽略标点、空格和英文大小写。看过提示后需重试。</p><p>完成三轮后，依次间隔 1、3、7 天复习，之后每 7 天一次。整题复习有遗漏时，次日再练。点「到期复习」直接默背。分段练习中答错、看原文或选「没记住」会收进易错段，独立背对整段后移出。手动标为难点的材料可以单独筛选。示例材料选自《单选(2).docx》的简答和论述部分。</p>')}
-function study(i){drill=false;
+function guide(){modal('如何练习','<p>一份材料可以是一道题或一个知识点。先读原文，想清楚要点，再开始三轮练习。每轮逐段完成，最后可整题自测。</p><p>口背时先说出答案，点开遮挡逐一核对，再自己判断是否通过。打字时按原文核对，忽略标点、空格和英文大小写。看过提示后需重试。</p><p>完成三轮后，依次间隔 1、3、7 天复习，之后每 7 天一次。整题复习有遗漏时，次日再练。点「到期复习」直接默背。分段练习中答错、看原文或选「没记住」会收进易错段，独立背对整段后移出。手动标为难点的材料可以单独筛选。新材料按编号和空行分段。可指定要记的完整词组，没有指定时按完整分句遮盖。示例材料选自《单选(2).docx》的简答和论述部分。</p>')}
+function study(i,reading=false){drill=false;
  id=i;db.last=i;let u=item();parts=chunks(u);let x=rec(i);r=x.r??0;j=x.j??0;full=false;save()
- if(x.r!==undefined&&!done(i))return exercise()
- $('app').innerHTML=topline()+'<article><span class=tag>'+esc(u.kind)+' · '+parts.length+' 段</span><h1>'+esc(u.name)+'</h1><div class=row>'+B(done(i)?'再练三轮':'开始第一轮','restart()','pri')+B('整题自测','whole()')+B('查看原文','source()')+'</div>'+parts.map((a,k)=>'<div class=read><small>第 '+(k+1)+' 段</small><br>'+esc(a)+'</div>').join('')+'<div class="row foot">'+B(done(i)?'再练三轮':'开始第一轮','restart()','pri')+B('整题自测','whole()')+'</div></article>';scrollTo(0,0)
+ if(x.r!==undefined&&!done(i)&&!reading)return exercise()
+ readMaterial()
+}
+function readMaterial(){
+ let u=item(),x=rec(id),active=x.r!==undefined&&!done(id)
+ let start=active?B('继续当前进度','study(id)','pri'):B(done(id)?'再练三轮':'开始第一轮','restart()','pri')
+ $('app').innerHTML=topline()+'<article><span class=tag>'+esc(u.kind)+' · '+parts.length+' 段</span><h1>'+esc(u.name)+'</h1><div class=row>'+start+B('整题自测','whole()')+B('查看原文','source()')+(u.plan?'':B('调整分段和关键词','editStudy()'))+'</div>'+(u.plan?'<p class=sub>每段按一个完整论点整理。绿色标出第一轮要背的词组，小标题仅用于梳理思路。</p>':'')+parts.map((a,k)=>'<div class=read><small>第 '+(k+1)+' 段</small>　<strong>'+esc(u.plan?.[k]?.[0]||'')+'</strong><br>'+keyRead(a,k)+'</div>').join('')+'<div class="row foot">'+start+B('整题自测','whole()')+'</div></article>';scrollTo(0,0)
 }
 function topline(){return '<div class=row style="margin-bottom:16px">'+B('‹ 科目目录','home()')+'<small>'+esc(db.courses[db.course])+'</small>'+B(rec(id).hard?'★ 已标难点':'☆ 标为难点','mark(this)','push')+'</div>'}
 function mark(el){let x=db.records[id]??={};x.hard=!x.hard;el.textContent=x.hard?'★ 已标难点':'☆ 标为难点';save()}
@@ -121,36 +159,58 @@ function restart(){let x=db.records[id]??={};x.times=0;x.lapse=false;drill=false
 function whole(){drill=false;full=true;exercise()}
 function checkpoint(){let x=db.records[id]??={};Object.assign(x,{r,j,date:0});save()}
 const norm=t=>t.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'')
-const phrases='承前启后|继往开来|中国特色社会主义伟大胜利|全面建成小康社会|社会主义现代化强国|共同富裕|中华民族伟大复兴中国梦|更大贡献|中国共产党领导|人口规模巨大|物质文明和精神文明相协调|人与自然和谐共生|和平发展道路|艰巨性|复杂性|系统性|涉险滩|闯难关|全方位|深层次|根本性|新发展格局|世界贸易组织|国际金融危机|逆全球化|创造性转化|创新性发展|古为今用|推陈出新|以人民为中心|立党为公|执政为民|根本目的|增进民生福祉|人民是历史的创造者|江山就是人民|人民就是江山|政权性质|全面发展|德才兼备|自主培养|世界重要人才中心|创新高地|全面领导|体制机制改革|识才爱才敬才用才|以宪法为核心|依法行政|公正司法|法治社会|依法履行职责|公平正义|产业结构|能源结构|交通运输结构|节约集约利用|碳达峰碳中和|保障体系|美丽中国|人类命运共同体|持久和平|普遍安全|共同繁荣|开放包容|清洁美丽|风雨同舟|荣辱与共|交流互鉴|对话协商|低碳|绿色发展'.split('|')
+function spans(t,ranges){
+ let pos=0,a=[]
+ for(let [i,n] of ranges){
+  if(i<pos||n<=0||i+n>t.length)throw Error('遮盖范围异常')
+  if(i>pos)a.push([t.slice(pos,i),false])
+  a.push([t.slice(i,i+n),true]);pos=i+n
+ }
+ if(pos<t.length)a.push([t.slice(pos),false])
+ return a
+}
 function mask(t,level){
  if(level===2)return [[t,true]]
- const terms=(item()?.terms?.length?item().terms:phrases).filter(w=>t.includes(w)).sort((a,b)=>b.length-a.length)
- if(terms.length){
-  let out=[],start=0
-  while(start<t.length){
-   let pos=t.length,hit=''
-   for(let w of terms){let index=t.indexOf(w,start);if(index!==-1&&index<pos){pos=index;hit=w}}
-   let rest=t.slice(start,pos)
-   if(level===0)out.push([rest,false])
-   else for(let a of rest.match(/[^，。；！？、\n]+|[，。；！？、\n]+/gu)||[])out.push([a,norm(a).length>=2&&!/^（\d+）$/.test(a)])
-   if(hit)out.push([hit,level===0])
-   start=pos+hit.length
+ const u=item(),plan=u?.plan?.[j]
+ if(plan&&u.parts[j]===t)return spans(t,plan[level+2])
+ const terms=(u?.terms||[]).filter(w=>w&&t.includes(w)).sort((a,b)=>b.length-a.length)
+ if(level===0&&terms.length){
+  let p=0,a=[]
+  while(p<t.length){
+   let hit='',start=t.length
+   for(let w of terms){let n=t.indexOf(w,p);if(n>=0&&n<start){hit=w;start=n}}
+   if(!hit)break
+   a.push([start,hit.length]);p=start+hit.length
   }
-  let hidden=out.filter(x=>x[1]).map(x=>x[0]).join('').length
-  if(hidden&&hidden<t.length*.88&&(level===0?hidden<=t.length*.5:hidden>=t.length*.45))return out
+  return spans(t,a)
  }
- let out=[],count=0
- const units=t.match(/[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu)||[]
- for(let word of units){
- if(!/[\p{L}\p{N}]/u.test(word)){out.push([word,false]);continue}
- for(let a of word.match(/.{1,18}/gu)){
- let n=a.length,k=Math.max(1,Math.round(n*.32))
- if(n<4&&t.length>10){out.push([a,level===1]);continue}
- let start=level===0?n-k:Math.floor(n*.12),end=level===0?n:n-k
- if(end<=start)end=n
- out.push([a.slice(0,start),false],[a.slice(start,end),true],[a.slice(end),false]);count++
- }}
- return count?out:[[t,true]]
+ const clauses=[]
+ for(let m of t.matchAll(/[^，。！？；：\n!?;]+/gu)){
+  const a=m[0].replace(/^\s*(?:[（(]\d+[）)]|[①-⑳]|\d+[、．)]|[一二三四五六七八九十]+、)?\s*/,'').trimEnd()
+  if(!norm(a)||/^(在这种情况下|一方面|另一方面|同时|因此|其次|首先|最后|例如|此外|新征程上|具体而言|总之|也就是说|答)$/.test(a))continue
+  clauses.push([m.index+m[0].indexOf(a),a.length])
+ }
+ const meaningful=clauses.filter(([i,n])=>norm(t.slice(i,i+n)).length>=4)
+ const list=meaningful.length?meaningful:clauses
+ if(!list.length)return [[t,true]]
+ if(list.length===1)return spans(t,list)
+ let ranges=list.filter((_,i)=>level===0?i%3===1:i%3!==1)
+ if(level===1&&list.length===2)ranges=[list[0]]
+ return spans(t,ranges)
+}
+function keyRead(a,k){
+ const u=item()
+ if(!u.plan)return esc(a)
+ return spans(a,u.plan[k][2]).map(([x,b])=>b?'<mark>'+esc(x)+'</mark>':esc(x)).join('')
+}
+function editStudy(){
+ let u=item()
+ modal('调整分段和关键词','<p class=sub>空一行分开两个论点，普通换行保留在同一段。保存为新版本，原材料及已有进度保留。</p><input class=long id=name><input id=terms class=long placeholder="要遮盖的完整词组，用逗号分隔"><select hidden id=dest><option value="'+u.c+'"></option></select><textarea class=long rows=10 id=edited></textarea>'+B('按编号重新分段','regroup()')+B('另存为新版本','storeText()','pri'))
+ $('name').value=u.name+' · 修订';$('terms').value=(u.terms||[]).join('，');$('edited').value=parts.join('\n\n')
+}
+function regroup(){
+ let t=$('edited').value.replace(/\n{2,}/g,'\n')
+ $('edited').value=splitText(t).join('\n\n')
 }
 function exercise(){
  looked=false;passed=false;openings=[];hits=[];let level=full?2:r,t=full?item().text.replace(/^答[：:]\s*/,''):parts[j],typed=db.mode
@@ -159,7 +219,7 @@ function exercise(){
  let k=hits.push(a)-1
  return typed?'<textarea class="field" id="g'+k+'" aria-label="填空 '+(k+1)+'" rows="'+(full?10:level===2?5:1)+'" style="width:'+(level===2?'100%':Math.max(5,Math.min(20,a.length+2))+'em')+'" placeholder="'+(level===2?'在此默写…':'填空 '+(k+1))+'" oninput="saveDraft();this.classList.remove(&quot;bad&quot;);this.style.height=&quot;auto&quot;;this.style.height=this.scrollHeight+5+&quot;px&quot;"></textarea>':'<button class=gap id=g'+k+' onclick="reveal('+k+')">'+(level===2?'背完后点击核对':'··· '+(k+1))+'</button>'
  }).join('')
- $('app').innerHTML=topline()+'<article><small>'+(drill?'易错段重练 · 第 '+(j+1)+' 段':full?'整题自测':'第 '+(r+1)+' 轮　·　第 '+(j+1)+' / '+parts.length+' 段')+'</small><h2>'+esc(item().name)+'</h2>'+(full||drill?'':'<div class=steps>'+['一 · 补关键词','二 · 背分句','三 · 背整段'].map((x,k)=>'<span class="tag" style="'+(r===k?'background:#08795c;color:white':k>r?'background:#edf0ee;color:#657973':'')+'">'+x+'</span>').join('')+'</div>'+bar((r*parts.length+j)*100/(3*parts.length)))+'<div class=row>'+B('口背揭晓','switchMode(0)',typed?'':'on')+B('打字默写','switchMode(1)',typed?'on':'')+B('看原文','hint()','push quiet')+'</div><p class=sub>'+(typed?'按原文填写，忽略标点、空格和英文大小写。':'先背出遮挡内容，再点开核对。全部揭晓后自评。')+'</p><div class=paper>'+paper+'</div><div id=msg aria-live=polite></div><div class=row id=act>'+(typed?B('核对答案','judge()','pri'):B('全部揭晓','revealAll()','pri'))+B('重新练习','redo()')+'</div><div class="row foot">'+(drill?B('返回三轮练习','study(id)'):full?B('返回本题','study(id)'):B('整题自测','whole()'))+'<small class=push>按段保存进度</small></div></article>'
+ $('app').innerHTML=topline()+'<article><small>'+(drill?'易错段重练 · 第 '+(j+1)+' 段':full?'整题自测':'第 '+(r+1)+' 轮　·　第 '+(j+1)+' / '+parts.length+' 段')+'</small><h2>'+esc(item().name)+'</h2>'+(full||drill?'':'<div class=steps>'+[item().plan||item().terms?.some(w=>t.includes(w))?'一 · 补关键词':'一 · 补短句','二 · 背分句','三 · 背整段'].map((x,k)=>'<span class="tag" style="'+(r===k?'background:#08795c;color:white':k>r?'background:#edf0ee;color:#657973':'')+'">'+x+'</span>').join('')+'</div>'+bar((r*parts.length+j)*100/(3*parts.length)))+'<div class=row>'+B('口背揭晓','switchMode(0)',typed?'':'on')+B('打字默写','switchMode(1)',typed?'on':'')+B('查看提纲','outline()','push quiet')+B('看原文','hint()','quiet')+'</div><p class=sub>'+(typed?'按原文填写，忽略标点、空格和英文大小写。':'先背出遮挡内容，再点开核对。全部揭晓后自评。')+'</p><div class=paper>'+paper+'</div><div id=msg aria-live=polite></div><div class=row id=act>'+(typed?B('核对答案','judge()','pri'):B('全部揭晓','revealAll()','pri'))+B('重新练习','redo()')+'</div><div class="row foot">'+(drill?B('返回三轮练习','study(id)'):full?B('返回本题','study(id)'):B('整题自测','whole()'))+B('分段阅读','readMaterial()','quiet')+(Array.isArray(rec(id).previousDraft?.answers)?B('旧草稿','draftHistory()','quiet'):'')+'<small class=push>按段保存进度</small></div></article>'
  let draft=rec(id).draft
  if(typed&&draft?.key===draftKey()&&draft.missed)looked=true
  if(typed&&draft?.key===draftKey()&&Array.isArray(draft.answers))hits.forEach((_,k)=>{let el=$('g'+k);el.value=draft.answers[k]||'';if(el.value)el.style.height=el.scrollHeight+5+'px'})
@@ -200,7 +260,7 @@ function advance(){
  $('app').innerHTML=topline()+'<article><span class=tag>✓ '+(full?'完成整题自测':'三轮练习完成')+'</span><h1>'+esc(item().name)+'</h1><p>'+(x.date?'下次复习日为 '+new Date(x.date).toLocaleDateString()+'，到时可在「待复习」中找到。':'三轮练习进度已保留。')+'</p><div class=row>'+(!full?B('整题自测','whole()','pri'):B('返回本题','study(id)'))+(ready>=0?B('下一题复习','reviewNow('+ready+')','pri'):'')+(next>=0?B('下一份材料','study('+next+')'):'')+B('回到目录','home()')+'</div></article>';scrollTo(0,0)
 }
 let pending=[]
-function add(){modal('添加学习材料','<label>保存到<select id=dest class=long>'+db.courses.map((s,i)=>'<option value='+i+(i===db.course?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><input class=long id=name placeholder="题目或材料名称"><input id=terms class=long placeholder="可选 · 指定要遮盖的词，用逗号分隔"><input type=file accept=".txt,.docx" onchange="readFile(this)"><small>导入 TXT、Word 正文或直接粘贴。一份材料对应一道题或一个章节。</small><textarea id=body class=long rows=7 placeholder="粘贴老师的答案或讲义。建议按知识点换行。"></textarea>'+B('预览分段','preview()','pri')+'<div id=preview></div>')}
+function add(){modal('添加学习材料','<label>保存到<select id=dest class=long>'+db.courses.map((s,i)=>'<option value='+i+(i===db.course?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><input class=long id=name placeholder="题目或材料名称"><input id=terms class=long placeholder="指定完整关键词，用逗号隔开；未指定时遮整句"><input type=file accept=".txt,.docx" onchange="readFile(this)"><small>导入 TXT、Word 正文或直接粘贴。一份材料对应一道题或一个章节。</small><textarea id=body class=long rows=7 placeholder="粘贴老师的答案或讲义。按编号组织论点，空一行可手动分段。"></textarea>'+B('预览分段','preview()','pri')+'<div id=preview></div>')}
 async function docx(file){
  let bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer),u16=n=>v.getUint16(n,true),u32=n=>v.getUint32(n,true),decoder=new TextDecoder()
  let end=bytes.length-22
@@ -246,7 +306,7 @@ async function loadBackup(el){
  try{let data=JSON.parse(await el.files[0].text()),o=data.db
  if(data.v!==1||!Array.isArray(o.courses)||o.courses[0]!==base||!o.courses.every(c=>typeof c==='string')||!Array.isArray(o.custom)||!o.custom.every(x=>Number.isInteger(x.c)&&o.courses[x.c]&&Number.isInteger(x.n)&&typeof x.text==='string'&&typeof x.name==='string'&&x.kind==='自建'&&(!x.terms||Array.isArray(x.terms)&&x.terms.every(t=>typeof t==='string'&&t.trim()))&&Array.isArray(x.parts)&&x.parts.length&&x.parts.every(a=>typeof a==='string'&&norm(a))))throw Error()
  if(![0,1].includes(o.mode)||!Number.isInteger(o.course)||!o.courses[o.course])throw Error()
- let items=seed.concat(o.custom)
+ migrate(o);let items=seed.concat(o.custom)
  for(let [i,x] of Object.entries(o.records)){
  if(!/^\d+$/.test(i)||!items[i]||!x||typeof x!=='object'||(x.r!==undefined&&(![0,1,2].includes(x.r)||!Number.isInteger(x.j)||!chunks(items[i])[x.j]))||x.date&&!Number.isFinite(x.date)||x.times&&!Number.isInteger(x.times))throw Error()
  }
@@ -260,9 +320,10 @@ async function init(){
  let original=bank.filter(u=>u.t===2||u.t===3)
  if(original.length!==12)throw Error()
  seed.push(...original.map(u=>({name:u.q,text:u.k,kind:u.t===2?'简答':'论述',n:u.n})))
+ buildPlans();migrate(db)
  }catch{ $('app').innerHTML='<article>题库加载失败，请检查网络后刷新页面。<button onclick="location.reload()">重新加载</button></article>';return }
  home()
- if(/^#q\d+$/.test(location.hash)&&seed[+location.hash.slice(2)]){db.course=0;study(+location.hash.slice(2))}
+ if(/^#q\d+$/.test(location.hash)&&seed[+location.hash.slice(2)]){db.course=0;study(+location.hash.slice(2),new URLSearchParams(location.search).has('read'))}
 }
 init()
 </script></html>
