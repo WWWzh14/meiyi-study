@@ -5,7 +5,7 @@
 @media(max-width:620px){.hero svg{display:none}.hero div{max-width:none}.hero{padding:18px}main{margin-top:12px}nav strong{font-size:17px;margin:0}nav{gap:4px}h1{font-size:24px}h2{font-size:19px}.row{gap:6px}.paper{padding:13px;font-size:18px}button{padding:8px 10px}article,dialog{padding:14px}.item{gap:8px}.num{width:30px}.steps{font-size:14px}nav button{font-size:14px}}
 .plan{margin-top:16px;border-radius:14px;background:#fff;padding:14px 20px;border:1px solid #dee7e2}.warm{background:#fff4dd;color:#945419;border-color:#ebd3a7}.plan strong{margin-right:8px}.diff{display:block;text-align:left;margin:8px 0;color:#96351e;overflow-wrap:anywhere}.paper textarea{font-size:18px}.paper .gap.reveal{max-width:100%;overflow-wrap:anywhere;text-align:left;line-height:1.95}.plan button:disabled{opacity:.7}#act{position:sticky;bottom:0;background:white;padding:10px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid #edf0ef}.field,#msg{scroll-margin-bottom:100px}
 mark{color:#075d46;background:#d9f2e6;border-radius:4px;font-weight:600}.read strong{color:#126653}.paper,.read{line-height:2.05}.field{max-width:98%}.paper .gap{white-space:pre-wrap}.read{margin:7px 0}.read small{color:#64766e}
-#extract{max-height:210px;overflow:auto;white-space:pre-wrap;background:#f5f7f4;padding:12px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}#extract b,#status{color:#147458;font-size:14px;overflow-wrap:anywhere}.point{display:block;white-space:pre-wrap;background:#f5f8f6;padding:12px;border-radius:10px;margin:12px 0}.point input{vertical-align:middle;width:22px;min-height:22px;height:22px;accent-color:#08795c}dialog{width:min(740px,95%)}#preview{max-height:none}.entry{display:flex;align-items:center}.entry .item{flex:1;min-width:0}.entry .quiet{font-size:14px;padding:6px}@media(max-width:480px){.entry .quiet{max-width:50px}}#pickQuestion{width:100%;margin:8px 0}</style>
+#extract{max-height:210px;overflow:auto;white-space:pre-wrap;background:#f5f7f4;padding:12px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}#extract b,#status{color:#147458;font-size:14px;overflow-wrap:anywhere}.point{display:block;white-space:pre-wrap;background:#f5f8f6;padding:12px;border-radius:10px;margin:12px 0}.point input{vertical-align:middle;width:22px;min-height:22px;height:22px;accent-color:#08795c}dialog{width:min(740px,95%)}#preview{max-height:none}.entry{display:flex;align-items:center}.entry .item{flex:1;min-width:0}.entry .quiet{font-size:14px;padding:6px}@media(max-width:480px){.entry .quiet{max-width:50px}}#pickQuestion{width:100%;margin:8px 0}.qcard{position:sticky;top:0;z-index:4;background:#e2f3ed;border-left:5px solid #138161;border-radius:10px;padding:12px 17px;box-shadow:0 4px 8px #133e3109;margin:0 0 16px;max-height:30vh;overflow:auto}.qcard h2{font-size:20px;line-height:1.5;margin:4px 0 0;color:#133f36}.qmeta{font-size:14px;font-weight:bold;color:#09684e}.alabel{color:#895316;font-size:14px;font-weight:bold;margin:13px 0 6px}.paper{margin-top:4px}.excerpt,.points{padding:15px 18px 15px 34px;background:#fff8e9;border-radius:12px;margin:4px 0 15px;overflow-wrap:anywhere}.excerpt{padding:16px;white-space:pre-wrap}.points li{margin:5px 0}.pairbar{margin:20px 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair section{min-width:0}.pair .qcard{position:static;max-height:none}.pair h2{font-size:17px}.field,.gap{scroll-margin-top:31vh}#game select{width:100%}#game .qcard{position:static;max-height:none}@media(max-width:620px){.pair{grid-template-columns:1fr}.qcard{padding:9px}.qcard h2{font-size:17px}.qmeta{font-size:13px}}</style>
 <header><nav><strong><a href="./index.html">美意爱学习</a></strong><button class="on" onclick="home()">美意背的牢</button><a class="push" href="./index.html">返回刷题 ↗</a></nav></header><div id="alarm" role="alert"></div><main id="app"></main><dialog id="box"></dialog>
 <script src="vendor/cfb.min.js"></script><script>
 const seed=[], $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -98,7 +98,7 @@ function weakMenu(){
 }
 function today(list){
  let a=list.filter(due),b=weakList(),u=list.find(i=>!done(i)&&rec(i).r!==undefined)
- return '<div class="plan row"><strong>本课复习</strong>'+B('到期复习 '+a.length,'reviewNow('+a[0]+')','on',!a.length)+B('易错段 '+b.length,'weakMenu()','warm',!b.length)+'<small class=push>'+(u!==undefined?'可接着上次的段落练习':'完成三轮后安排复习')+'</small></div>'
+ return '<div class="plan row"><strong>本课复习</strong>'+B('到期复习 '+a.length,'reviewNow('+a[0]+')','on',!a.length)+B('防串题','mix()','on',!list.length)+B('易错段 '+b.length,'weakMenu()','warm',!b.length)+'<small class=push>'+(u!==undefined?'可接着上次的段落练习':'完成三轮后安排复习')+'</small></div>'
 }
 function diff(k){
  let el=$('g'+k),a=Array.from(norm(hits[k])),b=Array.from(norm(el.value)),p=0
@@ -129,19 +129,86 @@ function schedule(x){
 function home(c=db.course){
  $('box').close();db.course=c;save();filter='';term=''
  let list=all().map((u,i)=>u.c===c?i:-1).filter(i=>i>=0),n=list.filter(done).length,last=list.includes(db.last)&&!done(db.last)?db.last:list.find(i=>!done(i)&&rec(i).r!==undefined)??list.find(i=>!done(i))
- $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>从关键词到整段默背</h1><p>按论点读原文，先补关键词，再背完整分句，最后整段回忆。</p>'+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 录入考题','add()')+(lesson?' '+B('继续录入同一份课件','add(true)'):'')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
+ $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>从关键词到整段默背</h1><p>按论点读原文，先补关键词，再背完整分句，最后整段回忆。</p>'+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 录入考题','add()')+(lesson?' '+B('继续录入同一份课件','add(true)'):'')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>易混题</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
  listing();scrollTo(0,0)
 }
 function listing(){
  $('list').innerHTML=all().map((u,i)=>{
  let x=rec(i)
- if(u.c!==db.course||!(u.name+u.text).includes(term)||filter&&!(filter===u.kind||filter==='未完成'&&!done(i)||filter==='待复习'&&due(i)||filter==='难点'&&x.hard))return ''
- return '<div class=entry>'+B('<span class=num>'+String(u.n).padStart(2,'0')+'</span><span>'+esc(u.name)+'<small>'+esc(u.kind)+' · '+chunks(u).length+' 段　'+(Array.isArray(x.assessment)?'自评 '+esc(x.assessment.join('/'))+'　':'')+(x.hard?'★ 难点　':'')+(due(i)?'今天复习':done(i)?'已完成 · '+new Date(x.date).toLocaleDateString()+' 复习':x.r!==undefined?'第 '+(x.r+1)+' 轮 · 第 '+(x.j+1)+' 段':'未开始')+'</small></span><b>›</b>','study('+i+')','item')+B('按点自测','essay('+i+')','quiet')+'</div>'
+ if(u.c!==db.course||!(u.name+u.text).includes(term)||filter&&!(filter===u.kind||filter==='未完成'&&!done(i)||filter==='待复习'&&due(i)||filter==='难点'&&x.hard||filter==='易混题'&&x.mixed))return ''
+ return '<div class=entry>'+B('<span class=num>'+String(u.n).padStart(2,'0')+'</span><span>'+esc(u.name)+'<small>'+esc(u.kind)+' · '+chunks(u).length+' 段　'+(Array.isArray(x.assessment)?'自评 '+esc(x.assessment.join('/'))+'　':'')+(x.mixed?'易混题　':'')+(x.hard?'★ 难点　':'')+(due(i)?'今天复习':done(i)?'已完成 · '+new Date(x.date).toLocaleDateString()+' 复习':x.r!==undefined?'第 '+(x.r+1)+' 轮 · 第 '+(x.j+1)+' 段':'未开始')+'</small></span><b>›</b>','study('+i+')','item')+(x.mixed?B('辨析','mix('+i+')','warm'):'')+B('按点自测','essay('+i+')','quiet')+'</div>'
  }).join('')||'<p class=sub>没有匹配的材料。可以切换筛选条件，或点击上方「录入考题」。</p>'
 }
 function newCourse(){modal('新建科目','<input id=course class=long placeholder="例如 运动生理学" maxlength=50>'+B('创建目录','createCourse()','pri'))}
 function createCourse(){let x=$('course').value.trim();if(!x||db.courses.includes(x))return alert('请填写一个新的科目名称');home(db.courses.push(x)-1)}
-function guide(){modal('如何练习','<p>一份材料可以是一道题或一个知识点。先读原文，想清楚要点，再开始三轮练习。每轮逐段完成，最后可整题自测。</p><p>口背时先说出答案，点开遮挡逐一核对，再自己判断是否通过。打字时按原文核对，忽略标点、空格和英文大小写。看过提示后需重试。</p><p>完成三轮后，依次间隔 1、3、7 天复习，之后每 7 天一次。整题复习有遗漏时，次日再练。点「到期复习」直接默背。分段练习中答错、看原文或选「没记住」会收进易错段，独立背对整段后移出。手动标为难点的材料可以单独筛选。课件先选页，再提取并核对。可用「继续录入」反复选择同一文件的不同页。按点自测由你对照原文逐段打勾，不自动评定论述质量。新材料按编号和空行分段。可指定要记的完整词组，没有指定时按完整分句遮盖。示例材料选自《单选(2).docx》的简答和论述部分。</p>')}
+function guide(){modal('如何练习','<p>「防串题」可以看题回忆提纲，或看答案反推题目。揭晓后可对照同科目另一道题，标记易混题后会优先复习。一份材料可以是一道题或一个知识点。先读原文，想清楚要点，再开始三轮练习。每轮逐段完成，最后可整题自测。</p><p>口背时先说出答案，点开遮挡逐一核对，再自己判断是否通过。打字时按原文核对，忽略标点、空格和英文大小写。看过提示后需重试。</p><p>完成三轮后，依次间隔 1、3、7 天复习，之后每 7 天一次。整题复习有遗漏时，次日再练。点「到期复习」直接默背。分段练习中答错、看原文或选「没记住」会收进易错段，独立背对整段后移出。手动标为难点的材料可以单独筛选。课件先选页，再提取并核对。可用「继续录入」反复选择同一文件的不同页。按点自测由你对照原文逐段打勾，不自动评定论述质量。新材料按编号和空行分段。可指定要记的完整词组，没有指定时按完整分句遮盖。示例材料选自《单选(2).docx》的简答和论述部分。</p>')}
+function intent(u){
+ const q=u.name
+ if(/为什么|为何|原因|必要性|必然性/.test(q))return '问原因'
+ if(/区别|异同|比较|区分/.test(q))return '问区别'
+ if(/如何理解|怎样理解|谈谈.*理解/.test(q))return '问理解'
+ if(/如何|怎样|措施|方法|途径/.test(q))return '问做法'
+ if(/含义|内涵|概念|定义|什么是/.test(q))return '问含义'
+ if(/意义|作用|影响/.test(q))return '问作用'
+ if(/特点|特征/.test(q))return '问特征'
+ return '看清设问'
+}
+function question(u,stage=''){
+ return '<div class=qcard><div class=qmeta>题目　'+esc(u.kind)+' '+esc(u.n)+'　·　'+intent(u)+(stage?'　｜　'+esc(stage):'')+'</div><h2>'+esc(u.name)+'</h2></div>'
+}
+function alabel(x){return '<div class=alabel>'+esc(x)+'</div>'}
+function brief(u){
+ return '<ol class=points>'+chunks(u).map((a,i)=>{
+ let cue=u.plan?.[i]?.[0]||u.terms?.filter(w=>a.includes(w)).join(' · ')||a.replace(/^(?:（\d+）|[①-⑳])/,'').split(/[。！？；\n]/).find(v=>v.trim())||a
+ return '<li>'+esc(cue)+'</li>'
+ }).join('')+'</ol>'
+}
+let pool=[],target,reverse=false,queue=[],snippet=0
+function similar(a,b){
+ function tokens(s){let t=s.replace(/[\s\p{P}]/gu,'');return new Set(Array.from(t.slice(1),(_,i)=>t.slice(i,i+2)))}
+ let aa=tokens(a.name),bb=tokens(b.name)
+ return [...aa].filter(x=>bb.has(x)).length*3+(intent(a)===intent(b)?1:0)
+}
+function choices(ids,chosen){let items=all();return ids.map(i=>'<option value="'+i+'" '+(chosen===i?'selected':'')+'>'+esc(items[i].kind+items[i].n+' · '+items[i].name)+'</option>').join('')}
+function pairs(i){
+ let a=all(),others=pool.filter(k=>k!==i).sort((x,y)=>similar(a[i],a[y])-similar(a[i],a[x]))
+ if(!others.length)return ''
+ return '<div class=pairbar><b>容易和哪道题混？</b><select id=other class=long onchange="comparePair()">'+choices(others,others[0])+'</select>'+B('对照两题','comparePair()','on')+'</div><div id=versus></div>'
+}
+function comparePair(){
+ let ids=[target,+$('other').value]
+ $('versus').innerHTML='<div class=pair>'+ids.map(i=>{let u=all()[i];return '<section>'+question(u)+alabel('答案提纲')+brief(u)+'<details><summary>展开完整答案</summary><div class=read>'+esc(u.text)+'</div></details></section>'}).join('')+'</div><p class=sub>分别说一遍这两题各问什么、第一点怎么答。</p>'
+ $('versus').scrollIntoView({block:'nearest'})
+}
+function mix(i){
+ pool=all().map((u,k)=>u.c===db.course?k:-1).filter(k=>k>=0)
+ if(!pool.length)return
+ queue=[];target=i??pool.find(k=>rec(k).mixed)??pool.find(k=>rec(k).r!==undefined)??pool[0]
+ modal('防串题','<div id=game></div>')
+ roundMix(target)
+}
+function roundMix(i){
+ target=i
+ let u=all()[i],parts=chunks(u)
+ snippet=Math.floor(Math.random()*parts.length)
+ $('game').innerHTML='<div class=row>'+B('看题背提纲','reverse=false;roundMix(target)',reverse?'':'on')+B('看答案想题目','reverse=true;roundMix(target)',reverse?'on':'')+'</div><p class=sub>'+(reverse?'先说出题目，尤其要说清楚问的是什么。':'先用自己的话说一遍题意，再按顺序回忆答题要点。')+'</p>'+(reverse?alabel('答案片段')+'<div class=excerpt>'+esc(parts[snippet])+'</div>':question(u))+'<div id=revealMix>'+B(reverse?'揭晓对应题目':'核对答案提纲','showMixKey()','pri')+'</div>'
+ $('box').scrollTop=0
+}
+function showMixKey(){
+ let u=all()[target]
+ $('revealMix').innerHTML=(reverse?question(u):'')+alabel('答案提纲')+brief(u)+'<details><summary>展开完整答案</summary><div class=read>'+esc(u.text)+'</div></details><div class="row foot">'+B('分清了，下一题','rateMix(false)','pri')+B('还会混，稍后再练','rateMix(true)','warm')+'</div>'+pairs(target)
+}
+function rateMix(mixed){
+ ;(db.records[target]??={}).mixed=mixed;save()
+ if(!queue.length){
+  queue=pool.filter(k=>k!==target)
+  for(let i=queue.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[queue[i],queue[k]]=[queue[k],queue[i]]}
+  queue.sort((a,b)=>Number(!!rec(b).mixed)-Number(!!rec(a).mixed))
+ }
+ if(mixed&&!queue.includes(target))queue.splice(Math.min(queue.length,2),0,target)
+ if($('list'))listing()
+ roundMix(queue.shift()??target)
+}
 function study(i,reading=false){drill=false;
  id=i;db.last=i;let u=item();parts=chunks(u);let x=rec(i);r=x.r??0;j=x.j??0;full=false;save()
  if(x.r!==undefined&&!done(i)&&!reading)return exercise()
@@ -150,11 +217,11 @@ function study(i,reading=false){drill=false;
 function readMaterial(){
  let u=item(),x=rec(id),active=x.r!==undefined&&!done(id)
  let start=active?B('继续当前进度','study(id)','pri'):B(done(id)?'再练三轮':'开始第一轮','restart()','pri')
- $('app').innerHTML=topline()+'<article><span class=tag>'+esc(u.kind)+' · '+parts.length+' 段</span><h1>'+esc(u.name)+'</h1>'+(u.ref?'<p class=sub>来源　'+esc(u.ref)+'</p>':'')+'<div class=row>'+start+B('整题自测','whole()')+B('按点自测','essay(id)','on')+B('查看原文','source()')+(lesson?' '+B('继续录入','add(true)'):'')+(u.plan?'':B('调整分段和关键词','editStudy()'))+'</div>'+(u.plan?'<p class=sub>每段按一个完整论点整理。绿色标出第一轮要背的词组，小标题仅用于梳理思路。</p>':'')+parts.map((a,k)=>'<div class=read><small>第 '+(k+1)+' 段</small>　<strong>'+esc(u.plan?.[k]?.[0]||'')+'</strong><br>'+keyRead(a,k)+'</div>').join('')+'<div class="row foot">'+start+B('整题自测','whole()')+'</div></article>';scrollTo(0,0)
+ $('app').innerHTML=topline()+'<article>'+question(u,parts.length+' 段')+(u.ref?'<p class=sub>来源　'+esc(u.ref)+'</p>':'')+'<div class=row>'+start+B('整题自测','whole()')+B('按点自测','essay(id)','on')+B('防串题','mix(id)')+B('查看原文','source()')+(lesson?' '+B('继续录入','add(true)'):'')+(u.plan?'':B('调整分段和关键词','editStudy()'))+'</div>'+(u.plan?'<p class=sub>每段按一个完整论点整理。绿色标出第一轮要背的词组，小标题仅用于梳理思路。</p>':'')+alabel('参考答案')+parts.map((a,k)=>'<div class=read><small>第 '+(k+1)+' 段</small>　<strong>'+esc(u.plan?.[k]?.[0]||'')+'</strong><br>'+keyRead(a,k)+'</div>').join('')+'<div class="row foot">'+start+B('整题自测','whole()')+'</div></article>';scrollTo(0,0)
 }
 function topline(){return '<div class=row style="margin-bottom:16px">'+B('‹ 科目目录','home()')+'<small>'+esc(db.courses[db.course])+'</small>'+B(rec(id).hard?'★ 已标难点':'☆ 标为难点','mark(this)','push')+'</div>'}
 function mark(el){let x=db.records[id]??={};x.hard=!x.hard;el.textContent=x.hard?'★ 已标难点':'☆ 标为难点';save()}
-function source(){modal('材料原文','<h3>'+esc(item().name)+'</h3><div class=read>'+esc(item().text)+'</div>')}
+function source(){modal('材料原文',question(item())+alabel('参考答案')+'<div class=read>'+esc(item().text)+'</div>')}
 function restart(){let x=db.records[id]??={};x.times=0;x.lapse=false;drill=false;r=0;j=0;full=false;checkpoint();exercise()}
 function whole(){drill=false;full=true;exercise()}
 function checkpoint(){let x=db.records[id]??={};Object.assign(x,{r,j,date:0});save()}
@@ -219,7 +286,7 @@ function exercise(){
  let k=hits.push(a)-1
  return typed?'<textarea class="field" id="g'+k+'" aria-label="填空 '+(k+1)+'" rows="'+(full?10:level===2?5:1)+'" style="width:'+(level===2?'100%':Math.max(5,Math.min(20,a.length+2))+'em')+'" placeholder="'+(level===2?'在此默写…':'填空 '+(k+1))+'" oninput="saveDraft();this.classList.remove(&quot;bad&quot;);this.style.height=&quot;auto&quot;;this.style.height=this.scrollHeight+5+&quot;px&quot;"></textarea>':'<button class=gap id=g'+k+' onclick="reveal('+k+')">'+(level===2?'背完后点击核对':'··· '+(k+1))+'</button>'
  }).join('')
- $('app').innerHTML=topline()+'<article><small>'+(drill?'易错段重练 · 第 '+(j+1)+' 段':full?'整题自测':'第 '+(r+1)+' 轮　·　第 '+(j+1)+' / '+parts.length+' 段')+'</small><h2>'+esc(item().name)+'</h2>'+(full||drill?'':'<div class=steps>'+[item().plan||item().terms?.some(w=>t.includes(w))?'一 · 补关键词':'一 · 补短句','二 · 背分句','三 · 背整段'].map((x,k)=>'<span class="tag" style="'+(r===k?'background:#08795c;color:white':k>r?'background:#edf0ee;color:#657973':'')+'">'+x+'</span>').join('')+'</div>'+bar((r*parts.length+j)*100/(3*parts.length)))+'<div class=row>'+B('口背揭晓','switchMode(0)',typed?'':'on')+B('打字默写','switchMode(1)',typed?'on':'')+B('查看提纲','outline()','push quiet')+B('看原文','hint()','quiet')+'</div><p class=sub>'+(typed?'按原文填写，忽略标点、空格和英文大小写。':'先背出遮挡内容，再点开核对。全部揭晓后自评。')+'</p><div class=paper>'+paper+'</div><div id=msg aria-live=polite></div><div class=row id=act>'+(typed?B('核对答案','judge()','pri'):B('全部揭晓','revealAll()','pri'))+B('重新练习','redo()')+'</div><div class="row foot">'+(drill?B('返回三轮练习','study(id)'):full?B('返回本题','study(id)'):B('整题自测','whole()'))+B('分段阅读','readMaterial()','quiet')+(Array.isArray(rec(id).previousDraft?.answers)?B('旧草稿','draftHistory()','quiet'):'')+'<small class=push>按段保存进度</small></div></article>'
+ $('app').innerHTML=topline()+'<article>'+question(item(),drill?'易错段重练 · 第 '+(j+1)+' 段':full?'整题自测':'第 '+(r+1)+' 轮　·　第 '+(j+1)+' / '+parts.length+' 段')+(full||drill?'':'<div class=steps>'+[item().plan||item().terms?.some(w=>t.includes(w))?'一 · 补关键词':'一 · 补短句','二 · 背分句','三 · 背整段'].map((x,k)=>'<span class="tag" style="'+(r===k?'background:#08795c;color:white':k>r?'background:#edf0ee;color:#657973':'')+'">'+x+'</span>').join('')+'</div>'+bar((r*parts.length+j)*100/(3*parts.length)))+'<div class=row>'+B('口背揭晓','switchMode(0)',typed?'':'on')+B('打字默写','switchMode(1)',typed?'on':'')+B('查看提纲','outline()','push quiet')+B('看原文','hint()','quiet')+'</div><p class=sub>'+(typed?'按原文填写，忽略标点、空格和英文大小写。':'先背出遮挡内容，再点开核对。全部揭晓后自评。')+'</p>'+alabel(typed?'答案 · 在下方默写':'答案 · 先背再揭晓')+'<div class=paper>'+paper+'</div><div id=msg aria-live=polite></div><div class=row id=act>'+(typed?B('核对答案','judge()','pri'):B('全部揭晓','revealAll()','pri'))+B('重新练习','redo()')+'</div><div class="row foot">'+(drill?B('返回三轮练习','study(id)'):full?B('返回本题','study(id)'):B('整题自测','whole()'))+B('防串题','mix(id)','quiet')+B('分段阅读','readMaterial()','quiet')+(Array.isArray(rec(id).previousDraft?.answers)?B('旧草稿','draftHistory()','quiet'):'')+'<small class=push>按段保存进度</small></div></article>'
  let draft=rec(id).draft
  if(typed&&draft?.key===draftKey()&&draft.missed)looked=true
  if(typed&&draft?.key===draftKey()&&Array.isArray(draft.answers))hits.forEach((_,k)=>{let el=$('g'+k);el.value=draft.answers[k]||'';if(el.value)el.style.height=el.scrollHeight+5+'px'})
@@ -426,7 +493,7 @@ function usePages(){
 }
 function essay(i){
  let fromList=!!$('list');prepare(i);let u=item()
- modal('按点自测 · '+esc(u.kind),'<h3>'+esc(u.name)+'</h3><p class=sub>'+(u.kind==='论述'?'先写总论点，再分条写理由、依据和结论。':'先回忆答题要点，再逐条写出关键词和解释。')+'也可以口述后自行核对。</p><textarea id=outlineDraft class=long rows=6 placeholder="默写提纲或完整答案" oninput="saveOutline()"></textarea><div id=compare>'+B('对照答案逐段自评','comparePoints()','pri')+'</div>')
+ modal('按点自测 · '+esc(u.kind),question(u)+alabel('我的答案')+'<p class=sub>'+(u.kind==='论述'?'先写总论点，再分条写理由、依据和结论。':'先回忆答题要点，再逐条写出关键词和解释。')+'也可以口述后自行核对。</p><textarea id=outlineDraft class=long rows=6 placeholder="默写提纲或完整答案" oninput="saveOutline()"></textarea><div id=compare>'+B('对照答案逐段自评','comparePoints()','pri')+'</div>')
  if(fromList)$('box').onclose=()=>{$('box').onclose=null;if($('list'))listing()}
  $('outlineDraft').value=rec(i).outlineText||''
 }
