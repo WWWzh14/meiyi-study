@@ -5,9 +5,9 @@
 @media(max-width:620px){.hero svg{display:none}.hero div{max-width:none}.hero{padding:18px}main{margin-top:12px}nav strong{font-size:17px;margin:0}nav{gap:4px}h1{font-size:24px}h2{font-size:19px}.row{gap:6px}.paper{padding:13px;font-size:18px}button{padding:8px 10px}article,dialog{padding:14px}.item{gap:8px}.num{width:30px}.steps{font-size:14px}nav button{font-size:14px}}
 .plan{margin-top:16px;border-radius:14px;background:#fff;padding:14px 20px;border:1px solid #dee7e2}.warm{background:#fff4dd;color:#945419;border-color:#ebd3a7}.plan strong{margin-right:8px}.diff{display:block;text-align:left;margin:8px 0;color:#96351e;overflow-wrap:anywhere}.paper textarea{font-size:18px}.paper .gap.reveal{max-width:100%;overflow-wrap:anywhere;text-align:left;line-height:1.95}.plan button:disabled{opacity:.7}#act{position:sticky;bottom:0;background:white;padding:10px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid #edf0ef}.field,#msg{scroll-margin-bottom:100px}
 mark{color:#075d46;background:#d9f2e6;border-radius:4px;font-weight:600}.read strong{color:#126653}.paper,.read{line-height:2.05}.field{max-width:98%}.paper .gap{white-space:pre-wrap}.read{margin:7px 0}.read small{color:#64766e}
-</style>
+#extract{max-height:210px;overflow:auto;white-space:pre-wrap;background:#f5f7f4;padding:12px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}#extract b,#status{color:#147458;font-size:14px;overflow-wrap:anywhere}.point{display:block;white-space:pre-wrap;background:#f5f8f6;padding:12px;border-radius:10px;margin:12px 0}.point input{vertical-align:middle;width:22px;min-height:22px;height:22px;accent-color:#08795c}dialog{width:min(740px,95%)}#preview{max-height:none}.entry{display:flex;align-items:center}.entry .item{flex:1;min-width:0}.entry .quiet{font-size:14px;padding:6px}@media(max-width:480px){.entry .quiet{max-width:50px}}#pickQuestion{width:100%;margin:8px 0}</style>
 <header><nav><strong><a href="./index.html">美意爱学习</a></strong><button class="on" onclick="home()">美意背的牢</button><a class="push" href="./index.html">返回刷题 ↗</a></nav></header><div id="alarm" role="alert"></div><main id="app"></main><dialog id="box"></dialog>
-<script>
+<script src="vendor/cfb.min.js"></script><script>
 const seed=[], $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const B=(label,fn,c='',disabled=false)=>'<button class="'+c+'" onclick="'+fn+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const key='meiyi-recite-v1',base='习概 · 期末主观题'
@@ -129,19 +129,19 @@ function schedule(x){
 function home(c=db.course){
  $('box').close();db.course=c;save();filter='';term=''
  let list=all().map((u,i)=>u.c===c?i:-1).filter(i=>i>=0),n=list.filter(done).length,last=list.includes(db.last)&&!done(db.last)?db.last:list.find(i=>!done(i)&&rec(i).r!==undefined)??list.find(i=>!done(i))
- $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>从关键词到整段默背</h1><p>按论点读原文，先补关键词，再背完整分句，最后整段回忆。</p>'+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 添加材料','add()')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
+ $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>从关键词到整段默背</h1><p>按论点读原文，先补关键词，再背完整分句，最后整段回忆。</p>'+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 录入考题','add()')+(lesson?' '+B('继续录入同一份课件','add(true)'):'')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
  listing();scrollTo(0,0)
 }
 function listing(){
  $('list').innerHTML=all().map((u,i)=>{
  let x=rec(i)
  if(u.c!==db.course||!(u.name+u.text).includes(term)||filter&&!(filter===u.kind||filter==='未完成'&&!done(i)||filter==='待复习'&&due(i)||filter==='难点'&&x.hard))return ''
- return B('<span class=num>'+String(u.n).padStart(2,'0')+'</span><span>'+esc(u.name)+'<small>'+esc(u.kind)+' · '+chunks(u).length+' 段　'+(x.hard?'★ 难点　':'')+(due(i)?'今天复习':done(i)?'已完成 · '+new Date(x.date).toLocaleDateString()+' 复习':x.r!==undefined?'第 '+(x.r+1)+' 轮 · 第 '+(x.j+1)+' 段':'未开始')+'</small></span><b>›</b>','study('+i+')','item')
- }).join('')||'<p class=sub>没有匹配的材料。可以切换筛选条件，或点击上方「添加材料」。</p>'
+ return '<div class=entry>'+B('<span class=num>'+String(u.n).padStart(2,'0')+'</span><span>'+esc(u.name)+'<small>'+esc(u.kind)+' · '+chunks(u).length+' 段　'+(Array.isArray(x.assessment)?'自评 '+esc(x.assessment.join('/'))+'　':'')+(x.hard?'★ 难点　':'')+(due(i)?'今天复习':done(i)?'已完成 · '+new Date(x.date).toLocaleDateString()+' 复习':x.r!==undefined?'第 '+(x.r+1)+' 轮 · 第 '+(x.j+1)+' 段':'未开始')+'</small></span><b>›</b>','study('+i+')','item')+B('按点自测','essay('+i+')','quiet')+'</div>'
+ }).join('')||'<p class=sub>没有匹配的材料。可以切换筛选条件，或点击上方「录入考题」。</p>'
 }
 function newCourse(){modal('新建科目','<input id=course class=long placeholder="例如 运动生理学" maxlength=50>'+B('创建目录','createCourse()','pri'))}
 function createCourse(){let x=$('course').value.trim();if(!x||db.courses.includes(x))return alert('请填写一个新的科目名称');home(db.courses.push(x)-1)}
-function guide(){modal('如何练习','<p>一份材料可以是一道题或一个知识点。先读原文，想清楚要点，再开始三轮练习。每轮逐段完成，最后可整题自测。</p><p>口背时先说出答案，点开遮挡逐一核对，再自己判断是否通过。打字时按原文核对，忽略标点、空格和英文大小写。看过提示后需重试。</p><p>完成三轮后，依次间隔 1、3、7 天复习，之后每 7 天一次。整题复习有遗漏时，次日再练。点「到期复习」直接默背。分段练习中答错、看原文或选「没记住」会收进易错段，独立背对整段后移出。手动标为难点的材料可以单独筛选。新材料按编号和空行分段。可指定要记的完整词组，没有指定时按完整分句遮盖。示例材料选自《单选(2).docx》的简答和论述部分。</p>')}
+function guide(){modal('如何练习','<p>一份材料可以是一道题或一个知识点。先读原文，想清楚要点，再开始三轮练习。每轮逐段完成，最后可整题自测。</p><p>口背时先说出答案，点开遮挡逐一核对，再自己判断是否通过。打字时按原文核对，忽略标点、空格和英文大小写。看过提示后需重试。</p><p>完成三轮后，依次间隔 1、3、7 天复习，之后每 7 天一次。整题复习有遗漏时，次日再练。点「到期复习」直接默背。分段练习中答错、看原文或选「没记住」会收进易错段，独立背对整段后移出。手动标为难点的材料可以单独筛选。课件先选页，再提取并核对。可用「继续录入」反复选择同一文件的不同页。按点自测由你对照原文逐段打勾，不自动评定论述质量。新材料按编号和空行分段。可指定要记的完整词组，没有指定时按完整分句遮盖。示例材料选自《单选(2).docx》的简答和论述部分。</p>')}
 function study(i,reading=false){drill=false;
  id=i;db.last=i;let u=item();parts=chunks(u);let x=rec(i);r=x.r??0;j=x.j??0;full=false;save()
  if(x.r!==undefined&&!done(i)&&!reading)return exercise()
@@ -150,7 +150,7 @@ function study(i,reading=false){drill=false;
 function readMaterial(){
  let u=item(),x=rec(id),active=x.r!==undefined&&!done(id)
  let start=active?B('继续当前进度','study(id)','pri'):B(done(id)?'再练三轮':'开始第一轮','restart()','pri')
- $('app').innerHTML=topline()+'<article><span class=tag>'+esc(u.kind)+' · '+parts.length+' 段</span><h1>'+esc(u.name)+'</h1><div class=row>'+start+B('整题自测','whole()')+B('查看原文','source()')+(u.plan?'':B('调整分段和关键词','editStudy()'))+'</div>'+(u.plan?'<p class=sub>每段按一个完整论点整理。绿色标出第一轮要背的词组，小标题仅用于梳理思路。</p>':'')+parts.map((a,k)=>'<div class=read><small>第 '+(k+1)+' 段</small>　<strong>'+esc(u.plan?.[k]?.[0]||'')+'</strong><br>'+keyRead(a,k)+'</div>').join('')+'<div class="row foot">'+start+B('整题自测','whole()')+'</div></article>';scrollTo(0,0)
+ $('app').innerHTML=topline()+'<article><span class=tag>'+esc(u.kind)+' · '+parts.length+' 段</span><h1>'+esc(u.name)+'</h1>'+(u.ref?'<p class=sub>来源　'+esc(u.ref)+'</p>':'')+'<div class=row>'+start+B('整题自测','whole()')+B('按点自测','essay(id)','on')+B('查看原文','source()')+(lesson?' '+B('继续录入','add(true)'):'')+(u.plan?'':B('调整分段和关键词','editStudy()'))+'</div>'+(u.plan?'<p class=sub>每段按一个完整论点整理。绿色标出第一轮要背的词组，小标题仅用于梳理思路。</p>':'')+parts.map((a,k)=>'<div class=read><small>第 '+(k+1)+' 段</small>　<strong>'+esc(u.plan?.[k]?.[0]||'')+'</strong><br>'+keyRead(a,k)+'</div>').join('')+'<div class="row foot">'+start+B('整题自测','whole()')+'</div></article>';scrollTo(0,0)
 }
 function topline(){return '<div class=row style="margin-bottom:16px">'+B('‹ 科目目录','home()')+'<small>'+esc(db.courses[db.course])+'</small>'+B(rec(id).hard?'★ 已标难点':'☆ 标为难点','mark(this)','push')+'</div>'}
 function mark(el){let x=db.records[id]??={};x.hard=!x.hard;el.textContent=x.hard?'★ 已标难点':'☆ 标为难点';save()}
@@ -260,32 +260,186 @@ function advance(){
  $('app').innerHTML=topline()+'<article><span class=tag>✓ '+(full?'完成整题自测':'三轮练习完成')+'</span><h1>'+esc(item().name)+'</h1><p>'+(x.date?'下次复习日为 '+new Date(x.date).toLocaleDateString()+'，到时可在「待复习」中找到。':'三轮练习进度已保留。')+'</p><div class=row>'+(!full?B('整题自测','whole()','pri'):B('返回本题','study(id)'))+(ready>=0?B('下一题复习','reviewNow('+ready+')','pri'):'')+(next>=0?B('下一份材料','study('+next+')'):'')+B('回到目录','home()')+'</div></article>';scrollTo(0,0)
 }
 let pending=[]
-function add(){modal('添加学习材料','<label>保存到<select id=dest class=long>'+db.courses.map((s,i)=>'<option value='+i+(i===db.course?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><input class=long id=name placeholder="题目或材料名称"><input id=terms class=long placeholder="指定完整关键词，用逗号隔开；未指定时遮整句"><input type=file accept=".txt,.docx" onchange="readFile(this)"><small>导入 TXT、Word 正文或直接粘贴。一份材料对应一道题或一个章节。</small><textarea id=body class=long rows=7 placeholder="粘贴老师的答案或讲义。按编号组织论点，空一行可手动分段。"></textarea>'+B('预览分段','preview()','pri')+'<div id=preview></div>')}
-async function docx(file){
- let bytes=new Uint8Array(await file.arrayBuffer()),v=new DataView(bytes.buffer),u16=n=>v.getUint16(n,true),u32=n=>v.getUint32(n,true),decoder=new TextDecoder()
- let end=bytes.length-22
- while(end>=0&&u32(end)!==0x06054b50)end--
- if(end<0)throw Error()
- let p=u32(end+16)
- for(let n=0;n<u16(end+10);n++){
- let len=u16(p+28)
- if(decoder.decode(bytes.slice(p+46,p+46+len))==='word/document.xml'){
- let l=u32(p+42),start=l+30+u16(l+26)+u16(l+28)
- if(u32(p+24)>16000000)throw Error()
- let blob=new Blob([bytes.slice(start,start+u32(p+20))])
- let xml=u16(p+10)===0?await blob.text():await new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()
- let root=new DOMParser().parseFromString(xml,'application/xml')
- return Array.from(root.getElementsByTagNameNS('*','p'),par=>Array.from(par.getElementsByTagNameNS('*','t'),i=>i.textContent).join('')).join('\n')
- }
- p+=46+len+u16(p+30)+u16(p+32)
- }
- throw Error()
+// The selected document stays in this tab.
+let lesson=null, importSeq=0
+const fail=m=>{throw Error(m)}
+function xmlDoc(s){
+ const doc=new DOMParser().parseFromString(s,'application/xml')
+ if(doc.querySelector('parsererror'))fail('文档结构无法识别，请重新另存为标准格式。')
+ return doc
 }
-async function readFile(el){let file=el.files[0];if(!file)return
- try{let text=/\.docx$/i.test(file.name)?await docx(file):await file.text()
- if(!text.trim())throw Error()
- $('body').value=text;$('name').value||=file.name.replace(/\.[^.]+$/,'');$('preview').innerHTML=''
- }catch{alert('未能读取正文，请将文字直接粘贴到输入框。')}}
+const tags=(n,t)=>Array.from(n.getElementsByTagNameNS('*',t))
+async function officeZip(file){
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer),u16=n=>view.getUint16(n,true),u32=n=>view.getUint32(n,true),decode=new TextDecoder(),files=new Map()
+ let end=bytes.length-22
+ while(end>=0&&end>=bytes.length-65600&&u32(end)!==0x06054b50)end--
+ if(end<0)fail('无法读取压缩结构。请检查文件是否加密。')
+ let p=u32(end+16),total=0
+ for(let i=0;i<u16(end+10);i++){
+  if(u32(p)!==0x02014b50)fail('文件结构不完整。')
+  let n=u16(p+28),name=decode.decode(bytes.slice(p+46,p+46+n))
+  files.set(name,p);p+=46+n+u16(p+30)+u16(p+32)
+ }
+ return async name=>{
+  let p=files.get(name)
+  if(p===undefined)fail('找不到课件中的页面，请另存为标准文件。')
+  let l=u32(p+42),start=l+30+u16(l+26)+u16(l+28),size=u32(p+24)
+  if(size>20000000||(total+=size)>90000000)fail('课件内容较多，请拆成几个文件导入。')
+  let stream=new Blob([bytes.slice(start,start+u32(p+20))]).stream()
+  if(u16(p+10)!==0)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))
+  let reader=stream.getReader(),chunks=[],len=0
+  for(;;){let {done,value}=await reader.read();if(done)break
+   if((len+=value.length)>size){await reader.cancel();fail('文件大小异常。')}chunks.push(value)}
+  return xmlDoc(await new Blob(chunks).text())
+ }
+}
+async function openOffice(file,word){
+ const read=await officeZip(file),text=n=>tags(n,'p').map(p=>tags(p,'t').map(x=>x.textContent).join('')).filter(Boolean).join('\n')
+ if(word)return [text(await read('word/document.xml'))]
+ let rel=await read('ppt/_rels/presentation.xml.rels'),links=new Map(tags(rel,'Relationship').map(n=>[n.getAttribute('Id'),n.getAttribute('Target')]))
+ let pages=[]
+ for(let slide of tags(await read('ppt/presentation.xml'),'sldId')){
+  let rid=Array.from(slide.attributes).find(a=>a.localName==='id'&&a.namespaceURI)?.value
+  let path=new URL(links.get(rid),'https://local.invalid/ppt/').pathname.slice(1)
+  let doc=await read(path)
+  for(let sp of tags(doc,'sp'))if(['dt','ftr','sldNum'].includes(tags(sp,'ph')[0]?.getAttribute('type')))sp.remove()
+  pages.push(text(doc))
+ }
+ return pages
+}
+function binarySlides(bytes){
+ let file=CFB.read(bytes,{type:'array'})
+ function stream(name){const v=CFB.find(file,name)?.content;if(!v)fail('缺少演示文稿数据，请另存为 PPTX。');return Uint8Array.from(v)}
+ let data=stream('PowerPoint Document'),view=new DataView(data.buffer),u16=n=>view.getUint16(n,true),u32=n=>view.getUint32(n,true)
+ let edit=new DataView(stream('Current User').buffer).getUint32(16,true),offsets=new Map(),root=u32(edit+24),seen=new Set()
+ function* records(p,end){
+  while(p+8<=end){let b=p+8,z=b+u32(p+4)
+   if(z>end||z>data.length)break
+   yield {type:u16(p+2),instance:u16(p)>>4,container:(u16(p)&15)===15,b,z};p=z}
+ }
+ while(edit&&!seen.has(edit)){
+  seen.add(edit);let dir=u32(edit+20),end=dir+8+u32(dir+4)
+  for(let p=dir+8;p<end;){let v=u32(p),id=v&0xfffff;p+=4
+   for(let k=0;k<(v>>>20);k++,p+=4)if(!offsets.has(id+k))offsets.set(id+k,u32(p))}
+  edit=u32(edit+16)
+ }
+ const decoded=({b,z,type})=>new TextDecoder(type===4000?'utf-16le':'windows-1252').decode(data.subarray(b,z)).replace(/[\r\v]/g,'\n').replace(/\0/g,'').trim()
+ function collect(b,z,out,depth=0){if(depth>32)return
+  for(let r of records(b,z))if([4000,4008].includes(r.type)){let t=decoded(r);if(t)out.push(t)}
+  else if(r.container||r.type===0xf00d)collect(r.b,r.z,out,depth+1)}
+ let p=offsets.get(root),slides=[]
+ for(let r of records(p+8,p+8+u32(p+4)))if(r.type===4080&&r.instance===0){
+  let slide
+  for(let a of records(r.b,r.z)){
+   if(a.type===1011){slide={pos:offsets.get(u32(a.b)),lines:[]};slides.push(slide)}
+   else if(slide&&[4000,4008].includes(a.type))slide.lines.push(decoded(a))
+  }
+ }
+ return slides.map(({pos,lines})=>{if(pos)collect(pos+8,pos+8+u32(pos+4),lines);return lines.filter(Boolean).join('\n')})
+}
+async function pdfText(file,progress){
+ let lib=await import('./vendor/pdf.min.mjs')
+ lib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs',location.href).href
+ const task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),cMapUrl:new URL('vendor/cmaps/',location.href).href,cMapPacked:true,isEvalSupported:false,disableFontFace:true})
+ try{
+ let doc=await task.promise,pages=[]
+ for(let n=1;n<=doc.numPages;n++){
+  if(!progress(n,doc.numPages))throw Error('取消')
+  let page=await doc.getPage(n),content=await page.getTextContent(),s='',last
+  for(let a of content.items){
+   if(!a.str)continue
+   if(last&&!s.endsWith('\n')&&Math.abs(last.transform[5]-a.transform[5])>Math.max(3,a.height*.6))s+='\n'
+   s+=a.str+(a.hasEOL?'\n':'');last=a
+  }
+  pages.push(s.trim());page.cleanup()
+ }
+ return pages
+ }finally{await task.destroy()}
+}
+function add(reuse=false){
+ importSeq++
+ modal('录入专业课考题','<div class=row><label>科目 <select id=dest>'+db.courses.map((s,i)=>'<option value='+i+(i===db.course?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><label>题型 <select id=kind><option>简答</option><option>论述</option></select></label></div><p class=sub>一次整理一道题，可从同一课件连续录入。文件在本机读取。</p><input type=file accept=".pdf,.pptx,.ppt,.docx,.txt" onchange="readFile(this)"><small>PDF · PPT · PPTX · DOCX · TXT，也可直接粘贴</small><div id=status role=status></div><div id=pages></div><input id=name class=long placeholder="考试题目，如「简述……的特点」"><textarea id=body class=long rows=6 placeholder="只保留答案正文，检查序号及跨页内容。空一行可手动分段。"></textarea><input id=terms class=long placeholder="要背的完整关键词，用逗号分隔">'+B('预览分段','preview()','pri')+'<div id=preview></div>')
+ if(reuse&&lesson)showPages()
+}
+async function readFile(el){
+ const file=el.files[0];if(!file)return
+ const seq=++importSeq,ext=file.name.split('.').pop().toLowerCase()
+ const active=()=>seq===importSeq&&$('status')&&$('box').open
+ if($('body').value.trim()&&!confirm('打开新文件会清空当前录入框，继续吗？'))return
+ $('name').value='';$('terms').value='';$('body').value='';delete $('body').dataset.ref
+ $('pages').innerHTML='';$('status').textContent='正在本机读取…';$('preview').innerHTML=''
+ try{
+ if(file.size>100*1024*1024)fail('文件超过 100 MB，请分章导入。')
+ let pages=ext==='pdf'?await pdfText(file,(n,count)=>{if(!active())return false;$('status').textContent='正在读取第 '+n+' / '+count+' 页';return true}):ext==='ppt'?binarySlides(new Uint8Array(await file.arrayBuffer())):ext==='txt'?[await file.text()]:await openOffice(file,ext==='docx')
+ if(!active())return
+ if(!pages.length)fail('没有读到页面，请将课件另存为 PPTX 或文字版 PDF。')
+ lesson={name:file.name,pages,ext};showPages()
+ }catch(e){if(active())$('status').textContent='读取失败。'+(e.name==='PasswordException'?'请先解除文档密码。':e.message?.includes('请')?e.message:'请将文件另存为文字版 PDF 或 PPTX，或粘贴正文。')}
+}
+function showPages(){
+ const {name,pages,ext}=lesson
+ lesson.questions=[]
+ let active
+ pages.forEach((page,n)=>page.split('\n').forEach(line=>{
+  let title=line.trim().match(/^(?:\d+[.．、]\s*)?(简答题?|论述题?)\s*[：:]\s*(.+)$/)
+  if(title){active={name:title[2],kind:title[1].slice(0,2),a:n+1,b:n+1,lines:[]};lesson.questions.push(active)}
+  else if(active&&line.trim()){active.lines.push(line);active.b=n+1}
+ }))
+ lesson.questions=lesson.questions.filter(q=>q.lines.length)
+ let empty=pages.map((x,i)=>norm(x)?0:i+1).filter(Boolean)
+ $('status').textContent=name+' · '+pages.length+(['docx','txt'].includes(ext)?' 份正文':' 页')
+ $('pages').innerHTML='<div class="note '+(empty.length?'bad':'ok')+'">'+(empty.length?'第 '+empty.slice(0,25).join('、')+(empty.length>25?' 等':'')+' 页未读到文字。请先用文字识别或手动补录。':'已提取文字。')+'<br><small>请对照老师原件核实图表、公式、多栏顺序和漏字。只读取正文，不含演讲备注。</small></div>'+(lesson.questions.length?'<select id=pickQuestion aria-label="选取题目" onchange="chooseQuestion(this.value)"><option value="">按标题选题（识别到 '+lesson.questions.length+' 道）</option>'+lesson.questions.map((q,i)=>'<option value="'+i+'">'+esc(q.kind+' · '+q.name)+'</option>').join('')+'</select>':'')+'<div class=row>从 <input id=from type=number min=1 max='+pages.length+' value=1 style="width:78px" onchange="pageView()"> 到 <input id=to type=number min=1 max='+pages.length+' value=1 style="width:78px" onchange="pageView()"> 页 '+B('提取所选页','usePages()','on')+'</div><div id=extract></div>'
+ pageView()
+}
+function range(){
+ let a=+$('from').value,b=+$('to').value
+ return Number.isInteger(a)&&Number.isInteger(b)&&a>=1&&a<=b&&b<=lesson.pages.length?[a,b]:null
+}
+function pageView(){
+ let r=range();$('extract').innerHTML=r?lesson.pages.slice(r[0]-1,r[1]).map((x,i)=>'<b>第 '+(i+r[0])+' 页</b><div>'+esc(x||'未提取到文字')+'</div>').join(''):'请填写有效的起止页'
+}
+function chooseQuestion(index){
+ if(index==='')return
+ let q=lesson.questions[+index]
+ if($('body').value.trim()&&!confirm('确认替换编辑框中的内容？'))return
+ $('from').value=q.a;$('to').value=q.b;pageView()
+ $('kind').value=q.kind;$('name').value=q.name;$('terms').value=''
+ $('body').value=joinLines(q.lines.join('\n')).replace(/^答[：:]\s*/,'')
+ $('body').dataset.ref=lesson.name+' · '+(['docx','txt'].includes(lesson.ext)?'正文':'第 '+q.a+'–'+q.b+' 页')
+ $('preview').innerHTML=''
+}
+function usePages(){
+ pageView();let r=range();if(!r)return
+ let pages=lesson.pages.slice(r[0]-1,r[1])
+ if(!pages.some(norm))return alert('所选页没有可读取的文字，请补录正文。')
+ if($('body').value.trim()&&!confirm('将用所选页替换编辑框内容，继续吗？'))return
+ $('terms').value='';$('name').value='';if($('pickQuestion'))$('pickQuestion').value=''
+ let text=pages.join('\n').replace(/\r/g,'').trim(),lines=text.split('\n'),first=lines[0].trim()
+ let title=first.match(/^(?:\d+[.．、]\s*)?(简答题?|论述题?)\s*[：:、]?\s*(.+)$/)
+ if(lines.length>1&&(title||/[?？]$/.test(first))){
+  if(title)$('kind').value=title[1].slice(0,2)
+  $('name').value=title?title[2]:first;lines.shift()
+ }
+ $('body').value=lines.join('\n').replace(/^答[：:]\s*/,'').replace(/([，、,])\s*\n\s*/g,'$1').replace(/([\u3400-\u9fff])\n(?=[\u3400-\u9fff])/g,'$1').trim()
+ $('body').dataset.ref=lesson.name+' · '+(['docx','txt'].includes(lesson.ext)?'正文':'第 '+r.join('–')+' 页')
+ $('preview').innerHTML=''
+}
+function essay(i){
+ let fromList=!!$('list');prepare(i);let u=item()
+ modal('按点自测 · '+esc(u.kind),'<h3>'+esc(u.name)+'</h3><p class=sub>'+(u.kind==='论述'?'先写总论点，再分条写理由、依据和结论。':'先回忆答题要点，再逐条写出关键词和解释。')+'也可以口述后自行核对。</p><textarea id=outlineDraft class=long rows=6 placeholder="默写提纲或完整答案" oninput="saveOutline()"></textarea><div id=compare>'+B('对照答案逐段自评','comparePoints()','pri')+'</div>')
+ if(fromList)$('box').onclose=()=>{$('box').onclose=null;if($('list'))listing()}
+ $('outlineDraft').value=rec(i).outlineText||''
+}
+function saveOutline(){(db.records[id]??={}).outlineText=$('outlineDraft').value;save()}
+function comparePoints(){
+ $('compare').innerHTML='<p>勾选本次独立答全的段落。未勾选的段落会加入易错段。</p>'+parts.map((a,k)=>'<label class=point><input type=checkbox id=pt'+k+'> <b>第 '+(k+1)+' 段</b><div>'+keyRead(a,k)+'</div></label>').join('')+B('记录自评','recordPoints()','pri')
+}
+function recordPoints(){
+ let x=db.records[id]??={},w=x.weak??={},miss=[]
+ parts.forEach((a,k)=>{if(!$('pt'+k).checked){miss.push(k);w[k]=(w[k]||0)+1}})
+ x.assessment=[parts.length-miss.length,parts.length];x.outlineText='';save()
+ $('compare').innerHTML='<p>自评答全 '+x.assessment.join(' / ')+' 段。</p>'+(miss.length?B('重练遗漏段落',"$(&quot;box&quot;).close();focused("+id+","+miss[0]+")",'pri'):B('返回目录','home()','pri'))
+}
 function preview(){
  let t=$('body').value.trim();if(!norm(t))return alert('请填写需要背诵的文字')
  pending=splitText(t)
@@ -294,17 +448,19 @@ function preview(){
 }
 function storeText(){let c=+$('dest').value,parts=$('edited').value.trim().split(/\n[ \t]*\n+/).map(t=>t.trim()).filter(Boolean)
  if(!parts.length||parts.some(x=>!norm(x)))return alert('请确保每段都有正文')
- let name=$('name').value.trim()||parts[0].slice(0,22)
+ let name=$('name').value.trim();if(!name)return alert('请填写题目，方便自测时只看问题。')
  let terms=$('terms').value.split(/[,，、]/).map(x=>x.trim()).filter(Boolean)
  if(terms.some(w=>!parts.some(p=>p.includes(w))))return alert('有关键词未在分段中找到，请按原文填写。')
- db.custom.push({c,terms,text:parts.join('\n\n'),name,parts,kind:'自建',n:all().filter(x=>x.c===c).length+1})
+ if(all().some(u=>u.c===c&&u.name===name)&&!confirm('本科目有同名题目，仍要另存一份吗？'))return
+ db.custom.push({c,terms,text:parts.join('\n\n'),name,parts,kind:$('kind')?.value||item()?.kind||'自建',ref:$('body')?$('body').dataset.ref||'':item()?.ref||'',n:all().filter(x=>x.c===c).length+1})
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{db.custom.pop();return alert('存储空间不足，请先导出备份或减少材料。')}
  $('box').close();db.course=c;study(all().length-1)
 }
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,db})],{type:'application/json'}));a.download='美意背的牢-备份-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 function restore(){modal('导入背诵备份','<p>导入后将替换本机的背诵目录和进度。建议先导出当前备份。</p>'+B('导出当前备份','backup()')+'<input class=long type=file accept=".json" onchange="loadBackup(this)">')}
 async function loadBackup(el){
  try{let data=JSON.parse(await el.files[0].text()),o=data.db
- if(data.v!==1||!Array.isArray(o.courses)||o.courses[0]!==base||!o.courses.every(c=>typeof c==='string')||!Array.isArray(o.custom)||!o.custom.every(x=>Number.isInteger(x.c)&&o.courses[x.c]&&Number.isInteger(x.n)&&typeof x.text==='string'&&typeof x.name==='string'&&x.kind==='自建'&&(!x.terms||Array.isArray(x.terms)&&x.terms.every(t=>typeof t==='string'&&t.trim()))&&Array.isArray(x.parts)&&x.parts.length&&x.parts.every(a=>typeof a==='string'&&norm(a))))throw Error()
+ if(data.v!==1||!Array.isArray(o.courses)||o.courses[0]!==base||!o.courses.every(c=>typeof c==='string')||!Array.isArray(o.custom)||!o.custom.every(x=>Number.isInteger(x.c)&&o.courses[x.c]&&Number.isInteger(x.n)&&typeof x.text==='string'&&typeof x.name==='string'&&['简答','论述','自建'].includes(x.kind)&&(!x.terms||Array.isArray(x.terms)&&x.terms.every(t=>typeof t==='string'&&t.trim()))&&Array.isArray(x.parts)&&x.parts.length&&x.parts.every(a=>typeof a==='string'&&norm(a))))throw Error()
  if(![0,1].includes(o.mode)||!Number.isInteger(o.course)||!o.courses[o.course])throw Error()
  migrate(o);let items=seed.concat(o.custom)
  for(let [i,x] of Object.entries(o.records)){
