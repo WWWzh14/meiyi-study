@@ -131,7 +131,7 @@ function schedule(x){
 function home(c=db.course){
  $('box').close();db.course=c;save();filter='';term=''
  let list=all().map((u,i)=>u.c===c?i:-1).filter(i=>i>=0),n=list.filter(done).length,last=list.includes(db.last)&&!done(db.last)?db.last:list.find(i=>!done(i)&&rec(i).r!==undefined)??list.find(i=>!done(i))
- $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>'+esc(db.courses[c])+'</h1><p>点击题目阅读材料，或直接选择下方练习方式。</p>'+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 录入考题','add()')+(lesson?' '+B('继续录入同一份课件','add(true)'):'')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
+ $('app').innerHTML='<div class=hero>'+art+'<div><small>美意背的牢　 /　 三轮练习</small><h1>'+esc(db.courses[c])+'</h1><p>'+(econCourse(c)?'选择题共 33 道，可按章节练习。下方可录入简答和论述题。':'点击题目阅读材料，或直接选择下方练习方式。')+'</p>'+(econCourse(c)?econLink()+' ':'')+(list.length?B(last===undefined?'回顾材料':rec(last).r!==undefined?'继续学习':'开始学习','study('+(list.includes(last)?last:list.find(i=>!done(i))??list[0])+')','pri'):'')+' '+B('＋ 录入考题','add()')+(lesson?' '+B('继续录入同一份课件','add(true)'):'')+'</div></div>'+today(list)+'<div class=cols><aside><h3>科目目录</h3>'+db.courses.map((x,i)=>B(esc(x),'home('+i+')',i===c?'on':'')).join('')+B('＋ 新建科目','newCourse()','quiet')+'</aside><article><div class=row><h2>'+esc(db.courses[c])+'</h2><small class=push>已完成三轮 '+n+' / '+list.length+'</small></div>'+bar(100*n/(list.length||1))+'<div class=row><select aria-label="筛选" onchange="filter=this.value;listing()"><option value="">全部材料</option><option>未完成</option><option>待复习</option><option>难点</option><option>简答</option><option>论述</option></select><input aria-label="搜索材料" placeholder="搜索题目或正文" style="flex:1;min-width:100px" oninput="term=this.value.trim();listing()"></div><div id=list></div></article></div><footer>材料和进度仅保存在当前浏览器。换设备前请导出备份。<div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+B('学习说明','guide()','quiet')+'</div></footer>'
  listing();scrollTo(0,0)
 }
 function listing(){
@@ -171,11 +171,22 @@ function installLaw(){
  for(let u of law)db.custom.push({...u,c:db.lawCourse})
  save()
 }
+function econCourse(c){return db.courses[c]?.replace(/\s/g,'')==='国际经济法'}
+function installEcon(){
+ if(!db.courses.some((_,c)=>econCourse(c))){db.courses.push('国际经济法');save()}
+}
+function econLink(){return '<a href="./econ.html" style="display:inline-block;padding:12px 18px;color:white;background:#08795c;border-radius:12px;text-decoration:none;font-weight:bold">选择题练习 ›</a>'}
 function desk(){
  $('box').close()
  let items=all(),order=[db.lawCourse,...db.courses.map((_,i)=>i).filter(i=>i!==db.lawCourse)]
  $('app').innerHTML='<div class=campus><div><small>美意爱学习　 /　 期末复习</small><h1>考试工作台</h1><p>选择一门课，接着上次的进度学。</p>'+B('＋ 新建科目','newCourse()')+'</div>'+art+'</div><div class=row style="margin:26px 0 10px"><h2>我的考试</h2><small class=push>共 '+order.length+' 门</small></div><div class=subjects>'+order.map(c=>{
  let ids=items.map((u,i)=>u.c===c?i:-1).filter(i=>i>=0),n=ids.filter(done).length,s=ids.filter(i=>items[i].kind==='简答').length,e=ids.filter(i=>items[i].kind==='论述').length
+ if(econCourse(c)){
+ let records={}
+ try{records=JSON.parse(localStorage.getItem('meiyi-econ-v1'))?.rec||{}}catch{}
+ let count=Object.keys(records).length,wrong=Object.values(records).filter(x=>x?.ok===false).length
+ return '<article class="subject"><div class=row><span class=tag>专业课</span><small class=push>5 个章节</small></div><h2>国际经济法</h2><div class=sub>24 单选　9 多选'+(ids.length?'　'+ids.length+' 份背诵材料':'')+'</div>'+bar(100*count/33)+'<p class=sub>已练 '+count+' / 33　·　待订正 '+wrong+' 题</p><div class=row>'+econLink()+B(ids.length?'背诵材料':'进入科目','home('+c+')')+'</div></article>'
+ }
  return '<article class="subject '+(c===db.lawCourse?'law':'')+'"><div class=row><span class=tag>'+(c===0?'公共课':'专业课')+'</span><small class=push>'+ids.filter(due).length+' 题到期复习</small></div><h2>'+esc(db.courses[c])+'</h2><div class=sub>'+s+' 简答　'+e+' 论述'+(c===0?'　450 选择题':ids.length>s+e?'　另有 '+(ids.length-s-e)+' 份材料':'')+'</div>'+bar(100*n/(ids.length||1))+'<p class=sub>三轮完成 '+n+' / '+ids.length+'　·　骨架掌握 '+ids.filter(i=>rec(i).frame).length+' 题</p><div class=row>'+B('进入科目 ›','home('+c+')','pri')+(c===0?'<a href="./index.html?quiz">选择题练习 ↗</a>':B('录入考题','home('+c+');add()'))+'</div></article>'
  }).join('')+'</div><footer><div class=row>'+B('导出备份','backup()')+B('导入备份','restore()')+'<small>进度保存在本机，换设备前请备份。</small></div></footer>';scrollTo(0,0)
 }
@@ -537,7 +548,7 @@ async function loadBackup(el){
  for(let [i,x] of Object.entries(o.records)){
  if(!/^\d+$/.test(i)||!items[i]||!x||typeof x!=='object'||(x.r!==undefined&&(![0,1,2].includes(x.r)||!Number.isInteger(x.j)||!chunks(items[i])[x.j]))||x.date&&!Number.isFinite(x.date)||x.times&&!Number.isInteger(x.times))throw Error()
  }
- if(confirm('确认用备份中的 '+o.courses.length+' 门科目替换当前背诵资料和进度？')){localStorage.setItem(key,JSON.stringify(o));db=o;blocked=false;installLaw();desk()}
+ if(confirm('确认用备份中的 '+o.courses.length+' 门科目替换当前背诵资料和进度？')){localStorage.setItem(key,JSON.stringify(o));db=o;blocked=false;installLaw();installEcon();desk()}
  }catch{alert('无法导入，请使用从本页导出的完整备份并检查存储空间。')}
 }
 async function init(){
@@ -547,7 +558,7 @@ async function init(){
  let original=bank.filter(u=>u.t===2||u.t===3)
  if(original.length!==12)throw Error()
  seed.push(...original.map(u=>({name:u.q,text:u.k,kind:u.t===2?'简答':'论述',n:u.n})))
- buildPlans();migrate(db);installLaw()
+ buildPlans();migrate(db);installLaw();installEcon()
  }catch{ $('app').innerHTML='<article>题库加载失败，请检查网络后刷新页面。<button onclick="location.reload()">重新加载</button></article>';return }
  if(location.search.includes('desk'))return desk()
  if(location.search.includes('law'))return home(db.lawCourse)
