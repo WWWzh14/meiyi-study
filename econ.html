@@ -99,7 +99,7 @@ function chapterIds(n){return all.filter(i=>D[i].refs.some(x=>x.startsWith(chapt
 function enterChapter(n){$('pop').close();mode=5;review=false;M[5]=chapters[n];L=chapterIds(n);go(0)}
 function searchBank(){modal('搜索全部题库','<input id=query placeholder="题干、章节、年份或练习序号" oninput="findQ()" style="width:100%"><div id=list></div>');findQ();$('query').focus()}
 function findQ(){let q=$('query').value.trim();$('list').innerHTML=D.map((u,i)=>(/^\d+$/.test(q)&&q.length<3?u.n==+q:(u.q+u.o.join('')+u.refs.join('')).includes(q))?btn(T[u.t]+u.n+'　'+esc(u.q),"$('pop').close();s.pos["+u.t+"]="+(u.n-1)+";start(0,"+u.t+")"):'').join('')||'没有匹配题目'}
-function help(){modal('学习说明','先按题型练习，再用随机练习检验记忆。答错或自评还需复习的题会加入错题本，答对后移出，下次打开列表时刷新。<p>主观题先写提纲，展开参考答案后自评。进度按每道题最近一次结果统计。模拟考试为自设练习，离开网页仍计时。</p>按 A–F 选答案，单选练习即选即判，多选按回车提交，查看反馈后可按回车进入下一题，左右方向键切题。<p>请用同一浏览器打开同一网址或文件，进度不会跨设备同步。隐私模式、清理数据或移动文件可能使记录不可用。</p>')}
+function help(){modal('学习说明','先按题型练习，再用随机练习检验记忆。答错的题会加入错题本，答对后移出，下次打开列表时刷新。<p>章节练习保留原题出处，跨章重复题共用进度。进度按每道题最近一次结果统计。模拟考试为自设练习，离开网页仍计时。</p>按 A–D 选答案，单选练习即选即判，多选可点「全部选择」后提交，也可按回车提交，查看反馈后可按回车进入下一题，左右方向键切题。<p>请用同一浏览器打开同一网址或文件，进度不会跨设备同步。隐私模式、清理数据或移动文件可能使记录不可用。</p>')}
 document.onkeydown=e=>{if($('pop').open||e.target.matches('textarea,input,select')||e.ctrlKey||e.altKey||e.metaKey||!L.length)return
  if(/^[a-f]$/i.test(e.key))pick(e.key.toUpperCase())
  if(e.key==='ArrowLeft'&&p)go(p-1)
